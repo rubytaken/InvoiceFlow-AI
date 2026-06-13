@@ -148,7 +148,7 @@ rules.
 Start the API:
 
 ```powershell
-uvicorn app.main:app --reload
+.\scripts\run_api.ps1
 ```
 
 Open:
@@ -159,10 +159,26 @@ Open:
 In another terminal, start the dashboard:
 
 ```powershell
-streamlit run dashboard/streamlit_app.py
+.\scripts\run_dashboard.ps1
 ```
 
 Open <http://localhost:8501>.
+
+The launchers always use this repository's Python 3.11 `.venv`, even when another Python,
+`uvicorn`, or `streamlit` is installed globally. If local PowerShell policy blocks scripts,
+use the equivalent command wrappers:
+
+```powershell
+.\scripts\run_api.cmd
+.\scripts\run_dashboard.cmd
+```
+
+You can also invoke the environment directly:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+.\.venv\Scripts\python.exe -m streamlit run dashboard/streamlit_app.py
+```
 
 ## Docker
 

@@ -19,14 +19,13 @@ demo:
 	python scripts/run_demo.py
 
 api:
-	uvicorn app.main:app --reload
+	python -m uvicorn app.main:app --reload
 
 dashboard:
-	streamlit run dashboard/streamlit_app.py
+	python -m streamlit run dashboard/streamlit_app.py
 
 docker-up:
 	docker compose up --build
 
 docker-down:
 	docker compose down
-
