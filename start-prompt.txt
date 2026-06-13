@@ -1,0 +1,834 @@
+You are an expert full-stack machine learning engineer and product-focused software architect.
+
+Build a complete portfolio-level AI product called:
+
+“InvoiceFlow AI — Intelligent Invoice & Receipt Data Extraction Platform”
+
+The goal is to create a professional, business-oriented machine learning application that automates invoice and receipt processing for companies. The product should allow a user to upload invoices or receipts as PDF, PNG, or JPG files, extract important financial information using OCR and machine learning/NLP techniques, validate the extracted data, show confidence scores, allow human correction, and export the results as JSON, CSV, and Excel.
+
+This must look and feel like a real SaaS product, not a basic notebook demo.
+
+────────────────────────────────────────
+PRODUCT GOAL
+────────────────────────────────────────
+
+Companies receive invoices and receipts manually. Finance/accounting teams waste time reading PDFs, typing invoice numbers, dates, vendor names, tax amounts, totals, and line items into spreadsheets or accounting systems.
+
+Build an AI-powered system that solves this problem.
+
+The system should:
+
+1. Upload invoice/receipt files.
+2. Extract raw text using OCR.
+3. Detect document type: invoice or receipt.
+4. Extract structured fields:
+   - Vendor / merchant name
+   - Invoice number
+   - Receipt number
+   - Invoice date
+   - Due date
+   - Currency
+   - Subtotal
+   - Tax / VAT
+   - Discount
+   - Total amount
+   - Payment method
+   - Customer name if available
+   - Customer address if available
+   - Vendor address if available
+   - Line items:
+     - item description
+     - quantity
+     - unit price
+     - tax
+     - line total
+5. Validate extracted values.
+6. Calculate confidence score for every field.
+7. Highlight missing or suspicious fields.
+8. Allow the user to manually correct extracted fields.
+9. Store corrected results in a local database.
+10. Export structured results as:
+    - JSON
+    - CSV
+    - Excel
+11. Provide a clean dashboard showing:
+    - Total processed documents
+    - Total invoice amount
+    - Average confidence score
+    - Failed / low-confidence extractions
+    - Vendor distribution
+    - Monthly spending chart
+12. Include a REST API for extraction.
+13. Include a simple web UI.
+14. Include clear documentation and a professional README.
+
+────────────────────────────────────────
+TECH STACK
+────────────────────────────────────────
+
+Use the following stack:
+
+Backend:
+- Python 3.11+
+- FastAPI
+- Pydantic
+- SQLAlchemy
+- SQLite by default
+- PostgreSQL-ready structure if possible
+
+OCR and document processing:
+- pytesseract or EasyOCR
+- OpenCV
+- PyMuPDF or pdf2image for PDF processing
+- Pillow
+- Regex and NLP-based extraction
+- Optional: spaCy for entity extraction
+- Optional: scikit-learn model for document type classification
+
+Machine learning:
+- scikit-learn
+- pandas
+- numpy
+- joblib
+- Use a simple baseline ML model where useful, for example document type classification or vendor classification.
+- The system should not depend on paid APIs.
+- Do not require OpenAI API or paid LLM APIs.
+- If you include optional LLM support, make it disabled by default and only activated via environment variable.
+
+Frontend:
+- Streamlit for the product dashboard and upload UI.
+- The UI must be clean, modern, and business-focused.
+- Use Plotly for charts.
+
+Data:
+- Include support for sample invoices/receipts in a /sample_data folder.
+- Add a script that can generate synthetic invoice/receipt examples for testing.
+- Add optional Kaggle dataset support using kagglehub or instructions in README.
+- The app must still run even without Kaggle credentials.
+
+DevOps:
+- Dockerfile
+- docker-compose.yml
+- requirements.txt or pyproject.toml
+- .env.example
+- Makefile if useful
+- Basic unit tests with pytest
+
+────────────────────────────────────────
+PROJECT STRUCTURE
+────────────────────────────────────────
+
+Create a clean production-style folder structure:
+
+invoiceflow-ai/
+│
+├── app/
+│   ├── main.py                         # FastAPI entrypoint
+│   ├── api/
+│   │   ├── routes_upload.py
+│   │   ├── routes_documents.py
+│   │   └── routes_export.py
+│   │
+│   ├── core/
+│   │   ├── config.py
+│   │   ├── logging_config.py
+│   │   └── exceptions.py
+│   │
+│   ├── db/
+│   │   ├── database.py
+│   │   ├── models.py
+│   │   └── schemas.py
+│   │
+│   ├── services/
+│   │   ├── file_service.py
+│   │   ├── ocr_service.py
+│   │   ├── extraction_service.py
+│   │   ├── validation_service.py
+│   │   ├── confidence_service.py
+│   │   ├── export_service.py
+│   │   └── analytics_service.py
+│   │
+│   ├── ml/
+│   │   ├── train_document_classifier.py
+│   │   ├── predict_document_type.py
+│   │   └── model_artifacts/
+│   │
+│   └── utils/
+│       ├── text_cleaning.py
+│       ├── currency_utils.py
+│       ├── date_utils.py
+│       └── amount_utils.py
+│
+├── dashboard/
+│   └── streamlit_app.py
+│
+├── notebooks/
+│   ├── 01_eda_invoice_data.ipynb
+│   └── 02_model_training.ipynb
+│
+├── scripts/
+│   ├── generate_synthetic_invoices.py
+│   ├── download_kaggle_data.py
+│   └── run_demo.py
+│
+├── sample_data/
+│   ├── invoices/
+│   └── receipts/
+│
+├── exports/
+│
+├── tests/
+│   ├── test_extraction.py
+│   ├── test_validation.py
+│   ├── test_api.py
+│   └── test_export.py
+│
+├── README.md
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+├── .env.example
+└── .gitignore
+
+────────────────────────────────────────
+CORE FEATURES
+────────────────────────────────────────
+
+Feature 1: File Upload
+
+Implement upload support for:
+
+- PDF
+- PNG
+- JPG
+- JPEG
+
+The API endpoint should be:
+
+POST /api/upload
+
+The endpoint should:
+- Accept a file
+- Save it locally
+- Run OCR
+- Extract structured fields
+- Validate fields
+- Store the result in the database
+- Return a structured JSON response
+
+Example response:
+
+{
+  "document_id": 1,
+  "document_type": "invoice",
+  "vendor_name": "ABC Technologies Ltd.",
+  "invoice_number": "INV-2025-001",
+  "invoice_date": "2025-04-12",
+  "due_date": "2025-05-12",
+  "currency": "USD",
+  "subtotal": 1200.00,
+  "tax": 240.00,
+  "total": 1440.00,
+  "confidence_score": 0.87,
+  "status": "needs_review",
+  "warnings": [
+    "Tax amount confidence is low",
+    "Due date was inferred from payment terms"
+  ],
+  "line_items": [
+    {
+      "description": "Software Development Service",
+      "quantity": 1,
+      "unit_price": 1200.00,
+      "tax": 240.00,
+      "line_total": 1440.00
+    }
+  ]
+}
+
+Feature 2: OCR Pipeline
+
+Create a robust OCR pipeline.
+
+Steps:
+1. Convert PDF pages to images.
+2. Preprocess images using OpenCV:
+   - grayscale
+   - denoising
+   - thresholding
+   - deskew if possible
+3. Run OCR.
+4. Return:
+   - full raw text
+   - page-level text
+   - optional bounding boxes if available
+5. Save raw OCR text in the database.
+
+The OCR service should be modular so it can later be replaced with another OCR engine.
+
+Feature 3: Information Extraction
+
+Create an extraction system using a hybrid approach:
+
+- Regex patterns
+- Keyword matching
+- Text normalization
+- Currency detection
+- Date parsing
+- Amount parsing
+- Simple NLP heuristics
+- Optional ML classifier
+
+Extract fields from OCR text.
+
+Implement dedicated extraction methods:
+
+- extract_vendor_name(text)
+- extract_invoice_number(text)
+- extract_receipt_number(text)
+- extract_invoice_date(text)
+- extract_due_date(text)
+- extract_currency(text)
+- extract_subtotal(text)
+- extract_tax(text)
+- extract_discount(text)
+- extract_total(text)
+- extract_payment_method(text)
+- extract_line_items(text)
+
+The extraction should handle common invoice keywords:
+
+Invoice number:
+- Invoice No
+- Invoice #
+- INV
+- Invoice ID
+- Bill No
+
+Date:
+- Invoice Date
+- Date
+- Issued Date
+- Billing Date
+
+Due date:
+- Due Date
+- Payment Due
+- Pay By
+
+Tax:
+- VAT
+- TAX
+- GST
+- Sales Tax
+
+Total:
+- Total
+- Grand Total
+- Amount Due
+- Balance Due
+- Total Amount
+
+Receipt:
+- Receipt No
+- Transaction ID
+- Payment Method
+- Card
+- Cash
+- Paid
+
+Feature 4: Validation System
+
+Create validation rules:
+
+1. Total should approximately equal subtotal + tax - discount.
+2. Date should be valid.
+3. Due date should not be earlier than invoice date.
+4. Amounts should be positive.
+5. Currency should be detected or default to "UNKNOWN".
+6. Invoice number should not be empty for invoices.
+7. Total amount is required.
+8. Very low OCR text length should mark the document as failed.
+9. Duplicate invoice number from same vendor should be flagged.
+10. If confidence is below threshold, status should be "needs_review".
+
+Return warnings such as:
+
+- "Total does not match subtotal + tax - discount"
+- "Invoice number missing"
+- "Low OCR quality"
+- "Possible duplicate invoice"
+- "Due date is earlier than invoice date"
+
+Feature 5: Confidence Scoring
+
+Create confidence scores at two levels:
+
+1. Field-level confidence
+2. Document-level confidence
+
+Example:
+
+{
+  "field_confidence": {
+    "vendor_name": 0.76,
+    "invoice_number": 0.93,
+    "invoice_date": 0.88,
+    "total": 0.95,
+    "tax": 0.61
+  },
+  "document_confidence": 0.82
+}
+
+Confidence logic can be heuristic-based:
+
+- Exact keyword match = higher confidence
+- Regex match = high confidence
+- Inferred value = medium confidence
+- Missing value = zero confidence
+- Conflicting values = lower confidence
+- Low OCR length = lower confidence
+
+Feature 6: Human Review and Correction
+
+Create endpoints to update extracted data:
+
+PUT /api/documents/{document_id}
+
+The user should be able to correct:
+- Vendor name
+- Invoice number
+- Dates
+- Amounts
+- Currency
+- Line items
+- Status
+
+When corrected, save:
+
+- corrected_by = "user"
+- corrected_at timestamp
+- original extracted value
+- corrected value
+
+This is important because the product should look like a real human-in-the-loop AI system.
+
+Feature 7: Dashboard UI
+
+Build a Streamlit dashboard with the following pages:
+
+Page 1: Upload Document
+- Upload PDF/image
+- Show preview
+- Run extraction
+- Show extracted fields in editable form
+- Show confidence score
+- Show warnings
+- Save corrected result
+
+Page 2: Documents
+- Table of processed documents
+- Search by vendor, invoice number, date, status
+- Filter by:
+  - invoice / receipt
+  - status
+  - confidence score
+  - date range
+- Click document to see details
+
+Page 3: Analytics
+Show business dashboard:
+
+Cards:
+- Total processed documents
+- Total invoice amount
+- Average confidence score
+- Number of documents needing review
+- Number of duplicate invoices
+
+Charts:
+- Monthly spending
+- Vendor distribution
+- Document status breakdown
+- Confidence score distribution
+- Tax amount over time
+
+Page 4: Export
+- Export all documents
+- Export selected documents
+- Export as JSON
+- Export as CSV
+- Export as Excel
+
+Feature 8: REST API
+
+Implement these endpoints:
+
+GET /
+Return health message.
+
+POST /api/upload
+Upload and process document.
+
+GET /api/documents
+List processed documents.
+
+GET /api/documents/{document_id}
+Get one document.
+
+PUT /api/documents/{document_id}
+Update corrected fields.
+
+DELETE /api/documents/{document_id}
+Delete document.
+
+GET /api/documents/{document_id}/raw-text
+Return OCR text.
+
+GET /api/analytics/summary
+Return dashboard analytics.
+
+GET /api/export/json
+Export JSON.
+
+GET /api/export/csv
+Export CSV.
+
+GET /api/export/excel
+Export Excel.
+
+Feature 9: Database Schema
+
+Create SQLAlchemy models.
+
+Document table:
+
+- id
+- filename
+- file_path
+- document_type
+- vendor_name
+- invoice_number
+- receipt_number
+- invoice_date
+- due_date
+- currency
+- subtotal
+- tax
+- discount
+- total
+- payment_method
+- customer_name
+- vendor_address
+- customer_address
+- raw_text
+- confidence_score
+- status
+- warnings
+- created_at
+- updated_at
+
+LineItem table:
+
+- id
+- document_id
+- description
+- quantity
+- unit_price
+- tax
+- line_total
+
+CorrectionLog table:
+
+- id
+- document_id
+- field_name
+- original_value
+- corrected_value
+- corrected_by
+- corrected_at
+
+Feature 10: ML Component
+
+Include at least one clear ML component so the project is not only OCR + regex.
+
+Implement a document type classifier:
+
+Classes:
+- invoice
+- receipt
+- unknown
+
+Use scikit-learn:
+- TF-IDF vectorizer
+- Logistic Regression or Linear SVM
+
+Training data:
+- Use synthetic examples from scripts/generate_synthetic_invoices.py
+- Optionally support Kaggle data
+- Save model with joblib
+
+Files:
+- app/ml/train_document_classifier.py
+- app/ml/predict_document_type.py
+- app/ml/model_artifacts/document_classifier.joblib
+
+The app should use the classifier if the model exists.
+If no model exists, fall back to rule-based classification.
+
+Feature 11: Synthetic Data Generator
+
+Create a script that generates synthetic invoice/receipt text examples.
+
+It should generate examples with:
+- different vendors
+- different invoice numbers
+- different currencies
+- different date formats
+- different tax formats
+- different total formats
+- invoice examples
+- receipt examples
+
+This script should be useful for:
+- testing extraction
+- training the document type classifier
+- demoing the product
+
+Feature 12: Export System
+
+Implement export to:
+
+- JSON
+- CSV
+- Excel
+
+Excel export should include:
+Sheet 1: Documents
+Sheet 2: Line Items
+Sheet 3: Correction Logs
+
+Feature 13: Error Handling
+
+Handle:
+
+- Unsupported file type
+- OCR failure
+- Empty OCR output
+- Invalid PDF
+- Database errors
+- Extraction failure
+- Export failure
+
+Return clear error messages.
+
+Feature 14: Tests
+
+Add pytest tests for:
+
+- Amount extraction
+- Date extraction
+- Invoice number extraction
+- Validation rules
+- Document type prediction fallback
+- API upload endpoint
+- Export service
+
+The tests do not need to be perfect, but they should demonstrate professional software quality.
+
+Feature 15: README
+
+Create a professional README.md.
+
+The README must include:
+
+1. Project title
+2. Product description
+3. Business problem
+4. Solution overview
+5. Key features
+6. Tech stack
+7. Architecture diagram in text/mermaid format
+8. Folder structure
+9. Installation
+10. Running the FastAPI backend
+11. Running the Streamlit dashboard
+12. Running with Docker
+13. Example API response
+14. Screenshots section placeholder
+15. Model explanation
+16. Dataset section
+17. Kaggle dataset instructions
+18. Future improvements
+19. Portfolio explanation
+
+The README should make this project look attractive for:
+- Machine Learning Engineer roles
+- Data Scientist roles
+- AI Engineer roles
+- Backend Engineer roles
+- Business Intelligence / Data Analyst roles
+
+────────────────────────────────────────
+UI DESIGN REQUIREMENTS
+────────────────────────────────────────
+
+The Streamlit UI should not look boring.
+
+Use:
+- Wide layout
+- Clean sidebar navigation
+- Clear section titles
+- Metric cards
+- Plotly charts
+- Editable forms
+- Status badges:
+  - processed
+  - needs_review
+  - failed
+- Confidence display:
+  - high confidence
+  - medium confidence
+  - low confidence
+
+Use professional business language:
+
+Instead of:
+“Prediction result”
+
+Use:
+“Extraction Summary”
+“Review Required”
+“Financial Validation”
+“Document Intelligence”
+“Processing Confidence”
+“Export Center”
+
+────────────────────────────────────────
+IMPORTANT IMPLEMENTATION RULES
+────────────────────────────────────────
+
+1. Do not create only a notebook.
+2. Build an actual working application.
+3. Do not hardcode one invoice example.
+4. Make the extraction pipeline modular.
+5. Add useful comments but do not over-comment.
+6. Write clean, readable Python.
+7. Use type hints where possible.
+8. Use Pydantic schemas for API responses.
+9. Use proper error handling.
+10. The project must run locally.
+11. The Streamlit app must communicate with the FastAPI backend where possible.
+12. Include fallback behavior so the demo works even without external datasets.
+13. Do not rely on paid APIs.
+14. Keep the code portfolio-ready.
+15. Make reasonable decisions and implement the full system without asking me questions.
+
+────────────────────────────────────────
+ACCEPTANCE CRITERIA
+────────────────────────────────────────
+
+The project is complete when:
+
+1. I can run the backend with:
+
+uvicorn app.main:app --reload
+
+2. I can run the dashboard with:
+
+streamlit run dashboard/streamlit_app.py
+
+3. I can upload a PDF/image invoice or receipt.
+
+4. The system extracts structured fields.
+
+5. The system shows confidence scores.
+
+6. The system shows validation warnings.
+
+7. I can edit extracted fields.
+
+8. Corrected fields are saved.
+
+9. I can view processed documents.
+
+10. I can see analytics charts.
+
+11. I can export data as JSON, CSV, and Excel.
+
+12. The API docs work at:
+
+/docs
+
+13. The README explains the whole product clearly.
+
+14. The codebase looks like a real portfolio project.
+
+────────────────────────────────────────
+DEVELOPMENT ORDER
+────────────────────────────────────────
+
+Build the project in this order:
+
+Step 1:
+Create the project structure, requirements.txt, README skeleton, and basic FastAPI app.
+
+Step 2:
+Implement database models and schemas.
+
+Step 3:
+Implement file upload and storage.
+
+Step 4:
+Implement OCR service.
+
+Step 5:
+Implement extraction service.
+
+Step 6:
+Implement validation and confidence scoring.
+
+Step 7:
+Implement document CRUD endpoints.
+
+Step 8:
+Implement export service.
+
+Step 9:
+Implement synthetic data generator.
+
+Step 10:
+Implement ML document type classifier.
+
+Step 11:
+Implement Streamlit dashboard.
+
+Step 12:
+Implement analytics page.
+
+Step 13:
+Add tests.
+
+Step 14:
+Add Docker support.
+
+Step 15:
+Polish README and make the product portfolio-ready.
+
+────────────────────────────────────────
+FINAL OUTPUT EXPECTATION
+────────────────────────────────────────
+
+Generate all required files and code.
+
+After creating the project, provide:
+
+1. A summary of what was built.
+2. How to install dependencies.
+3. How to run the backend.
+4. How to run the dashboard.
+5. How to test the API.
+6. How to train the document classifier.
+7. What to improve next.
+
+Build this as a serious business AI product, not a toy demo.

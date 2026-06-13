@@ -1,0 +1,722 @@
+[
+  {
+    "text": "BluePeak Consulting\nRECEIPT\nReceipt No: RCPT-00022\nDate: 2026-01-03\nTransaction ID: TX-820892\nOffice supplies 1 180.00 9.00 189.00\nSubtotal: EUR 180.00\nTax: EUR 9.00\nTotal: EUR 189.00\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0056\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0032\nInvoice Date: 21/09/2025\nDue Date: 05/11/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nProfessional services 1 2795.00 139.75 2934.75\n\nSubtotal: GBP 2795.00\nVAT: GBP 139.75\nGrand Total: GBP 2934.75\nPayment Due: 05/11/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0015\nQuarterly planning notes and team objectives\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0010\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "BluePeak Consulting\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0004\nInvoice Date: 22/11/2025\nDue Date: 22/12/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 1382.00 262.58 1644.58\n\nSubtotal: RON 1382.00\nVAT: RON 262.58\nGrand Total: RON 1644.58\nPayment Due: 22/12/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0023\nQuarterly planning notes and team objectives\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0003\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00057\nDate: 2025-12-19\nTransaction ID: TX-522060\nOffice supplies 1 160.00 32.00 192.00\nSubtotal: RON 160.00\nTax: RON 32.00\nTotal: RON 192.00\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0027\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0054\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Metro Market\nRECEIPT\nReceipt No: RCPT-00029\nDate: 2026-05-01\nTransaction ID: TX-753425\nOffice supplies 1 345.00 34.50 379.50\nSubtotal: USD 345.00\nTax: USD 34.50\nTotal: USD 379.50\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0009\nInvoice Date: 04/05/2026\nDue Date: 18/06/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nEquipment maintenance 1 2207.00 220.70 2427.70\n\nSubtotal: USD 2207.00\nVAT: USD 220.70\nGrand Total: USD 2427.70\nPayment Due: 18/06/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Northstar Office Supply\nRECEIPT\nReceipt No: RCPT-00053\nDate: 2025-10-13\nTransaction ID: TX-735770\nEquipment maintenance 1 396.00 39.60 435.60\nSubtotal: USD 396.00\nTax: USD 39.60\nTotal: USD 435.60\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0018\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0035\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00003\nDate: 2026-01-31\nTransaction ID: TX-996865\nProfessional services 1 153.00 7.65 160.65\nSubtotal: EUR 153.00\nTax: EUR 7.65\nTotal: EUR 160.65\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00000\nDate: 2025-10-30\nTransaction ID: TX-131244\nSoftware subscription 1 221.00 11.05 232.05\nSubtotal: USD 221.00\nTax: USD 11.05\nTotal: USD 232.05\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0019\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0029\nInvoice Date: 01/01/2025\nDue Date: 15/02/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 4460.00 446.00 4906.00\n\nSubtotal: RON 4460.00\nVAT: RON 446.00\nGrand Total: RON 4906.00\nPayment Due: 15/02/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0022\nInvoice Date: 16/05/2025\nDue Date: 30/05/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 926.00 92.60 1018.60\n\nSubtotal: EUR 926.00\nVAT: EUR 92.60\nGrand Total: EUR 1018.60\nPayment Due: 30/05/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0004\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0017\nInvoice Date: 19/07/2025\nDue Date: 18/08/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nCloud hosting 1 3777.00 717.63 4494.63\n\nSubtotal: USD 3777.00\nVAT: USD 717.63\nGrand Total: USD 4494.63\nPayment Due: 18/08/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0055\nInvoice Date: 03/05/2025\nDue Date: 17/05/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nProfessional services 1 4571.00 228.55 4799.55\n\nSubtotal: EUR 4571.00\nVAT: EUR 228.55\nGrand Total: EUR 4799.55\nPayment Due: 17/05/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0047\nInvoice Date: 13/02/2026\nDue Date: 15/03/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nEquipment maintenance 1 2838.00 539.22 3377.22\n\nSubtotal: GBP 2838.00\nVAT: GBP 539.22\nGrand Total: GBP 3377.22\nPayment Due: 15/03/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00031\nDate: 2025-08-27\nTransaction ID: TX-808446\nProfessional services 1 231.00 23.10 254.10\nSubtotal: GBP 231.00\nTax: GBP 23.10\nTotal: GBP 254.10\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "BluePeak Consulting\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0045\nInvoice Date: 29/12/2025\nDue Date: 12/01/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nEquipment maintenance 1 3617.00 361.70 3978.70\n\nSubtotal: RON 3617.00\nVAT: RON 361.70\nGrand Total: RON 3978.70\nPayment Due: 12/01/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Metro Market\nRECEIPT\nReceipt No: RCPT-00049\nDate: 2025-06-06\nTransaction ID: TX-226516\nProfessional services 1 133.00 6.65 139.65\nSubtotal: GBP 133.00\nTax: GBP 6.65\nTotal: GBP 139.65\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0051\nQuarterly planning notes and team objectives\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00044\nDate: 2025-01-07\nTransaction ID: TX-962276\nCloud hosting 1 439.00 43.90 482.90\nSubtotal: GBP 439.00\nTax: GBP 43.90\nTotal: GBP 482.90\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00046\nDate: 2025-06-22\nTransaction ID: TX-992288\nOffice supplies 1 19.00 1.90 20.90\nSubtotal: RON 19.00\nTax: RON 1.90\nTotal: RON 20.90\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0049\nQuarterly planning notes and team objectives\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0005\nInvoice Date: 14/07/2025\nDue Date: 13/08/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 4612.00 461.20 5073.20\n\nSubtotal: RON 4612.00\nVAT: RON 461.20\nGrand Total: RON 5073.20\nPayment Due: 13/08/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0054\nInvoice Date: 02/06/2025\nDue Date: 17/07/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nEquipment maintenance 1 3562.00 676.78 4238.78\n\nSubtotal: RON 3562.00\nVAT: RON 676.78\nGrand Total: RON 4238.78\nPayment Due: 17/07/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0000\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0059\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00055\nDate: 2025-08-19\nTransaction ID: TX-592738\nOffice supplies 1 357.00 71.40 428.40\nSubtotal: RON 357.00\nTax: RON 71.40\nTotal: RON 428.40\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0006\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0026\nInvoice Date: 17/05/2025\nDue Date: 31/05/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 935.00 187.00 1122.00\n\nSubtotal: EUR 935.00\nVAT: EUR 187.00\nGrand Total: EUR 1122.00\nPayment Due: 31/05/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0044\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0015\nInvoice Date: 14/02/2026\nDue Date: 28/02/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nProfessional services 1 2086.00 208.60 2294.60\n\nSubtotal: GBP 2086.00\nVAT: GBP 208.60\nGrand Total: GBP 2294.60\nPayment Due: 28/02/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0024\nInvoice Date: 29/04/2026\nDue Date: 13/06/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 1271.00 63.55 1334.55\n\nSubtotal: USD 1271.00\nVAT: USD 63.55\nGrand Total: USD 1334.55\nPayment Due: 13/06/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0016\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00008\nDate: 2026-01-29\nTransaction ID: TX-216970\nOffice supplies 1 333.00 33.30 366.30\nSubtotal: GBP 333.00\nTax: GBP 33.30\nTotal: GBP 366.30\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0042\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0007\nInvoice Date: 05/07/2025\nDue Date: 19/07/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 1183.00 236.60 1419.60\n\nSubtotal: RON 1183.00\nVAT: RON 236.60\nGrand Total: RON 1419.60\nPayment Due: 19/07/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0033\nInvoice Date: 22/08/2025\nDue Date: 21/09/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nCloud hosting 1 4765.00 476.50 5241.50\n\nSubtotal: USD 4765.00\nVAT: USD 476.50\nGrand Total: USD 5241.50\nPayment Due: 21/09/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0025\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "BluePeak Consulting\nRECEIPT\nReceipt No: RCPT-00036\nDate: 2026-04-03\nTransaction ID: TX-245095\nProfessional services 1 281.00 14.05 295.05\nSubtotal: GBP 281.00\nTax: GBP 14.05\nTotal: GBP 295.05\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0036\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "BluePeak Consulting\nRECEIPT\nReceipt No: RCPT-00045\nDate: 2025-08-27\nTransaction ID: TX-721254\nOffice supplies 1 228.00 45.60 273.60\nSubtotal: RON 228.00\nTax: RON 45.60\nTotal: RON 273.60\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0058\nQuarterly planning notes and team objectives\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0055\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00015\nDate: 2025-03-13\nTransaction ID: TX-392075\nCloud hosting 1 221.00 11.05 232.05\nSubtotal: RON 221.00\nTax: RON 11.05\nTotal: RON 232.05\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "BluePeak Consulting\nRECEIPT\nReceipt No: RCPT-00032\nDate: 2026-02-17\nTransaction ID: TX-125611\nSoftware subscription 1 106.00 5.30 111.30\nSubtotal: EUR 106.00\nTax: EUR 5.30\nTotal: EUR 111.30\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "BluePeak Consulting\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0036\nInvoice Date: 09/02/2025\nDue Date: 26/03/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 2390.00 239.00 2629.00\n\nSubtotal: RON 2390.00\nVAT: RON 239.00\nGrand Total: RON 2629.00\nPayment Due: 26/03/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0048\nInvoice Date: 20/12/2025\nDue Date: 19/01/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 4070.00 814.00 4884.00\n\nSubtotal: EUR 4070.00\nVAT: EUR 814.00\nGrand Total: EUR 4884.00\nPayment Due: 19/01/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0028\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00009\nDate: 2026-03-07\nTransaction ID: TX-738551\nProfessional services 1 332.00 66.40 398.40\nSubtotal: GBP 332.00\nTax: GBP 66.40\nTotal: GBP 398.40\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0018\nInvoice Date: 27/10/2025\nDue Date: 26/11/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 4169.00 416.90 4585.90\n\nSubtotal: USD 4169.00\nVAT: USD 416.90\nGrand Total: USD 4585.90\nPayment Due: 26/11/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0040\nQuarterly planning notes and team objectives\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "BluePeak Consulting\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0002\nInvoice Date: 21/04/2025\nDue Date: 21/05/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nCloud hosting 1 887.00 44.35 931.35\n\nSubtotal: EUR 887.00\nVAT: EUR 44.35\nGrand Total: EUR 931.35\nPayment Due: 21/05/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00018\nDate: 2026-03-12\nTransaction ID: TX-723939\nSoftware subscription 1 100.00 5.00 105.00\nSubtotal: USD 100.00\nTax: USD 5.00\nTotal: USD 105.00\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0041\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00005\nDate: 2026-02-25\nTransaction ID: TX-520651\nOffice supplies 1 21.00 2.10 23.10\nSubtotal: EUR 21.00\nTax: EUR 2.10\nTotal: EUR 23.10\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Metro Market\nRECEIPT\nReceipt No: RCPT-00001\nDate: 2026-02-19\nTransaction ID: TX-895667\nProfessional services 1 450.00 22.50 472.50\nSubtotal: GBP 450.00\nTax: GBP 22.50\nTotal: GBP 472.50\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0021\nInvoice Date: 28/03/2026\nDue Date: 11/04/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 2051.00 389.69 2440.69\n\nSubtotal: GBP 2051.00\nVAT: GBP 389.69\nGrand Total: GBP 2440.69\nPayment Due: 11/04/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0029\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0031\nInvoice Date: 05/06/2025\nDue Date: 05/07/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nEquipment maintenance 1 1771.00 354.20 2125.20\n\nSubtotal: USD 1771.00\nVAT: USD 354.20\nGrand Total: USD 2125.20\nPayment Due: 05/07/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0027\nInvoice Date: 24/07/2025\nDue Date: 23/08/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 2332.00 116.60 2448.60\n\nSubtotal: EUR 2332.00\nVAT: EUR 116.60\nGrand Total: EUR 2448.60\nPayment Due: 23/08/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "BluePeak Consulting\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0039\nInvoice Date: 06/01/2026\nDue Date: 20/01/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nEquipment maintenance 1 3878.00 387.80 4265.80\n\nSubtotal: RON 3878.00\nVAT: RON 387.80\nGrand Total: RON 4265.80\nPayment Due: 20/01/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0045\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0001\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0049\nInvoice Date: 06/08/2025\nDue Date: 20/09/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 4558.00 866.02 5424.02\n\nSubtotal: GBP 4558.00\nVAT: GBP 866.02\nGrand Total: GBP 5424.02\nPayment Due: 20/09/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0053\nInvoice Date: 19/03/2025\nDue Date: 02/04/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 4660.00 885.40 5545.40\n\nSubtotal: USD 4660.00\nVAT: USD 885.40\nGrand Total: USD 5545.40\nPayment Due: 02/04/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "BluePeak Consulting\nRECEIPT\nReceipt No: RCPT-00047\nDate: 2025-09-22\nTransaction ID: TX-189771\nProfessional services 1 490.00 24.50 514.50\nSubtotal: USD 490.00\nTax: USD 24.50\nTotal: USD 514.50\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0047\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0043\nInvoice Date: 21/04/2026\nDue Date: 21/05/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nCloud hosting 1 4766.00 953.20 5719.20\n\nSubtotal: USD 4766.00\nVAT: USD 953.20\nGrand Total: USD 5719.20\nPayment Due: 21/05/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0037\nInvoice Date: 02/02/2025\nDue Date: 04/03/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nEquipment maintenance 1 3389.00 643.91 4032.91\n\nSubtotal: EUR 3389.00\nVAT: EUR 643.91\nGrand Total: EUR 4032.91\nPayment Due: 04/03/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00058\nDate: 2026-05-08\nTransaction ID: TX-715643\nSoftware subscription 1 350.00 70.00 420.00\nSubtotal: EUR 350.00\nTax: EUR 70.00\nTotal: EUR 420.00\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00038\nDate: 2025-09-07\nTransaction ID: TX-557007\nCloud hosting 1 117.00 11.70 128.70\nSubtotal: EUR 117.00\nTax: EUR 11.70\nTotal: EUR 128.70\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "BluePeak Consulting\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0051\nInvoice Date: 29/12/2025\nDue Date: 12/02/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 1086.00 206.34 1292.34\n\nSubtotal: USD 1086.00\nVAT: USD 206.34\nGrand Total: USD 1292.34\nPayment Due: 12/02/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0023\nInvoice Date: 21/11/2025\nDue Date: 21/12/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 2316.00 115.80 2431.80\n\nSubtotal: USD 2316.00\nVAT: USD 115.80\nGrand Total: USD 2431.80\nPayment Due: 21/12/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0038\nInvoice Date: 28/04/2026\nDue Date: 28/05/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nCloud hosting 1 2496.00 499.20 2995.20\n\nSubtotal: USD 2496.00\nVAT: USD 499.20\nGrand Total: USD 2995.20\nPayment Due: 28/05/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0014\nInvoice Date: 18/02/2026\nDue Date: 20/03/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 1609.00 80.45 1689.45\n\nSubtotal: RON 1609.00\nVAT: RON 80.45\nGrand Total: RON 1689.45\nPayment Due: 20/03/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0014\nQuarterly planning notes and team objectives\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Northstar Office Supply\nRECEIPT\nReceipt No: RCPT-00043\nDate: 2025-10-31\nTransaction ID: TX-354646\nSoftware subscription 1 358.00 71.60 429.60\nSubtotal: USD 358.00\nTax: USD 71.60\nTotal: USD 429.60\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0048\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0050\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Northstar Office Supply\nRECEIPT\nReceipt No: RCPT-00006\nDate: 2025-03-13\nTransaction ID: TX-688637\nEquipment maintenance 1 131.00 26.20 157.20\nSubtotal: GBP 131.00\nTax: GBP 26.20\nTotal: GBP 157.20\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0020\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0058\nInvoice Date: 01/04/2026\nDue Date: 01/05/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 2690.00 511.10 3201.10\n\nSubtotal: USD 2690.00\nVAT: USD 511.10\nGrand Total: USD 3201.10\nPayment Due: 01/05/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0024\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0025\nInvoice Date: 08/12/2025\nDue Date: 22/12/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nEquipment maintenance 1 2947.00 589.40 3536.40\n\nSubtotal: EUR 2947.00\nVAT: EUR 589.40\nGrand Total: EUR 3536.40\nPayment Due: 22/12/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0012\nQuarterly planning notes and team objectives\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00050\nDate: 2025-02-21\nTransaction ID: TX-410636\nProfessional services 1 431.00 21.55 452.55\nSubtotal: GBP 431.00\nTax: GBP 21.55\nTotal: GBP 452.55\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "BluePeak Consulting\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0012\nInvoice Date: 06/04/2026\nDue Date: 21/05/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nProfessional services 1 3748.00 187.40 3935.40\n\nSubtotal: RON 3748.00\nVAT: RON 187.40\nGrand Total: RON 3935.40\nPayment Due: 21/05/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0052\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Northstar Office Supply\nRECEIPT\nReceipt No: RCPT-00040\nDate: 2025-06-17\nTransaction ID: TX-391773\nCloud hosting 1 177.00 17.70 194.70\nSubtotal: RON 177.00\nTax: RON 17.70\nTotal: RON 194.70\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00054\nDate: 2025-11-09\nTransaction ID: TX-204053\nProfessional services 1 496.00 99.20 595.20\nSubtotal: USD 496.00\nTax: USD 99.20\nTotal: USD 595.20\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Metro Market\nRECEIPT\nReceipt No: RCPT-00033\nDate: 2025-05-05\nTransaction ID: TX-821024\nSoftware subscription 1 80.00 16.00 96.00\nSubtotal: RON 80.00\nTax: RON 16.00\nTotal: RON 96.00\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Metro Market\nRECEIPT\nReceipt No: RCPT-00014\nDate: 2025-08-05\nTransaction ID: TX-864491\nSoftware subscription 1 215.00 21.50 236.50\nSubtotal: GBP 215.00\nTax: GBP 21.50\nTotal: GBP 236.50\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0040\nInvoice Date: 04/04/2025\nDue Date: 18/04/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 2181.00 436.20 2617.20\n\nSubtotal: RON 2181.00\nVAT: RON 436.20\nGrand Total: RON 2617.20\nPayment Due: 18/04/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0033\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0032\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0011\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0002\nQuarterly planning notes and team objectives\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0005\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0031\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0041\nInvoice Date: 19/01/2026\nDue Date: 05/03/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nProfessional services 1 476.00 90.44 566.44\n\nSubtotal: USD 476.00\nVAT: USD 90.44\nGrand Total: USD 566.44\nPayment Due: 05/03/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Northstar Office Supply\nRECEIPT\nReceipt No: RCPT-00025\nDate: 2026-03-19\nTransaction ID: TX-532322\nSoftware subscription 1 88.00 4.40 92.40\nSubtotal: EUR 88.00\nTax: EUR 4.40\nTotal: EUR 92.40\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0008\nInvoice Date: 28/09/2025\nDue Date: 28/10/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 4582.00 229.10 4811.10\n\nSubtotal: RON 4582.00\nVAT: RON 229.10\nGrand Total: RON 4811.10\nPayment Due: 28/10/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Northstar Office Supply\nRECEIPT\nReceipt No: RCPT-00016\nDate: 2025-07-28\nTransaction ID: TX-324130\nCloud hosting 1 253.00 25.30 278.30\nSubtotal: EUR 253.00\nTax: EUR 25.30\nTotal: EUR 278.30\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0006\nInvoice Date: 19/04/2025\nDue Date: 03/06/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nCloud hosting 1 4139.00 827.80 4966.80\n\nSubtotal: GBP 4139.00\nVAT: GBP 827.80\nGrand Total: GBP 4966.80\nPayment Due: 03/06/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "BluePeak Consulting\nRECEIPT\nReceipt No: RCPT-00023\nDate: 2025-11-23\nTransaction ID: TX-877236\nCloud hosting 1 139.00 6.95 145.95\nSubtotal: EUR 139.00\nTax: EUR 6.95\nTotal: EUR 145.95\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00019\nDate: 2026-04-24\nTransaction ID: TX-802258\nOffice supplies 1 138.00 6.90 144.90\nSubtotal: GBP 138.00\nTax: GBP 6.90\nTotal: GBP 144.90\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00048\nDate: 2025-04-24\nTransaction ID: TX-355123\nOffice supplies 1 212.00 42.40 254.40\nSubtotal: GBP 212.00\nTax: GBP 42.40\nTotal: GBP 254.40\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0020\nInvoice Date: 10/12/2025\nDue Date: 24/01/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 2507.00 501.40 3008.40\n\nSubtotal: EUR 2507.00\nVAT: EUR 501.40\nGrand Total: EUR 3008.40\nPayment Due: 24/01/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00052\nDate: 2026-04-27\nTransaction ID: TX-219629\nSoftware subscription 1 446.00 44.60 490.60\nSubtotal: GBP 446.00\nTax: GBP 44.60\nTotal: GBP 490.60\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Metro Market\nRECEIPT\nReceipt No: RCPT-00035\nDate: 2026-01-20\nTransaction ID: TX-390782\nEquipment maintenance 1 131.00 26.20 157.20\nSubtotal: GBP 131.00\nTax: GBP 26.20\nTotal: GBP 157.20\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0017\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00011\nDate: 2026-05-09\nTransaction ID: TX-891952\nProfessional services 1 113.00 22.60 135.60\nSubtotal: RON 113.00\nTax: RON 22.60\nTotal: RON 135.60\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0030\nInvoice Date: 08/12/2025\nDue Date: 07/01/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 2722.00 544.40 3266.40\n\nSubtotal: GBP 2722.00\nVAT: GBP 544.40\nGrand Total: GBP 3266.40\nPayment Due: 07/01/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0021\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Northstar Office Supply\nRECEIPT\nReceipt No: RCPT-00012\nDate: 2025-06-23\nTransaction ID: TX-680828\nProfessional services 1 15.00 3.00 18.00\nSubtotal: USD 15.00\nTax: USD 3.00\nTotal: USD 18.00\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00030\nDate: 2025-04-09\nTransaction ID: TX-497562\nProfessional services 1 220.00 44.00 264.00\nSubtotal: EUR 220.00\nTax: EUR 44.00\nTotal: EUR 264.00\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0039\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0050\nInvoice Date: 09/04/2025\nDue Date: 23/04/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nEquipment maintenance 1 4016.00 763.04 4779.04\n\nSubtotal: EUR 4016.00\nVAT: EUR 763.04\nGrand Total: EUR 4779.04\nPayment Due: 23/04/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0013\nInvoice Date: 28/04/2025\nDue Date: 12/05/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 307.00 58.33 365.33\n\nSubtotal: USD 307.00\nVAT: USD 58.33\nGrand Total: USD 365.33\nPayment Due: 12/05/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0010\nInvoice Date: 03/11/2025\nDue Date: 03/12/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 4052.00 202.60 4254.60\n\nSubtotal: USD 4052.00\nVAT: USD 202.60\nGrand Total: USD 4254.60\nPayment Due: 03/12/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0052\nInvoice Date: 29/08/2025\nDue Date: 28/09/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nProfessional services 1 3658.00 695.02 4353.02\n\nSubtotal: GBP 3658.00\nVAT: GBP 695.02\nGrand Total: GBP 4353.02\nPayment Due: 28/09/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0053\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0019\nInvoice Date: 24/10/2025\nDue Date: 08/12/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nCloud hosting 1 375.00 18.75 393.75\n\nSubtotal: EUR 375.00\nVAT: EUR 18.75\nGrand Total: EUR 393.75\nPayment Due: 08/12/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0007\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0034\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0001\nInvoice Date: 15/10/2025\nDue Date: 29/10/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nProfessional services 1 4514.00 902.80 5416.80\n\nSubtotal: USD 4514.00\nVAT: USD 902.80\nGrand Total: USD 5416.80\nPayment Due: 29/10/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Metro Market\nRECEIPT\nReceipt No: RCPT-00026\nDate: 2025-04-13\nTransaction ID: TX-466643\nOffice supplies 1 423.00 42.30 465.30\nSubtotal: EUR 423.00\nTax: EUR 42.30\nTotal: EUR 465.30\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00013\nDate: 2025-05-23\nTransaction ID: TX-324643\nEquipment maintenance 1 347.00 34.70 381.70\nSubtotal: EUR 347.00\nTax: EUR 34.70\nTotal: EUR 381.70\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00020\nDate: 2025-08-23\nTransaction ID: TX-204837\nSoftware subscription 1 323.00 64.60 387.60\nSubtotal: USD 323.00\nTax: USD 64.60\nTotal: USD 387.60\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00002\nDate: 2026-03-10\nTransaction ID: TX-377370\nSoftware subscription 1 181.00 36.20 217.20\nSubtotal: GBP 181.00\nTax: GBP 36.20\nTotal: GBP 217.20\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "BluePeak Consulting\nRECEIPT\nReceipt No: RCPT-00010\nDate: 2025-05-03\nTransaction ID: TX-694916\nSoftware subscription 1 34.00 1.70 35.70\nSubtotal: GBP 34.00\nTax: GBP 1.70\nTotal: GBP 35.70\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00041\nDate: 2026-01-22\nTransaction ID: TX-309044\nSoftware subscription 1 20.00 1.00 21.00\nSubtotal: USD 20.00\nTax: USD 1.00\nTotal: USD 21.00\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Metro Market\nRECEIPT\nReceipt No: RCPT-00037\nDate: 2025-02-01\nTransaction ID: TX-508396\nEquipment maintenance 1 110.00 11.00 121.00\nSubtotal: RON 110.00\nTax: RON 11.00\nTotal: RON 121.00\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0059\nInvoice Date: 23/09/2025\nDue Date: 07/11/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nProfessional services 1 3672.00 697.68 4369.68\n\nSubtotal: RON 3672.00\nVAT: RON 697.68\nGrand Total: RON 4369.68\nPayment Due: 07/11/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0011\nInvoice Date: 07/03/2025\nDue Date: 21/04/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 3943.00 394.30 4337.30\n\nSubtotal: EUR 3943.00\nVAT: EUR 394.30\nGrand Total: EUR 4337.30\nPayment Due: 21/04/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "BluePeak Consulting\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0056\nInvoice Date: 26/12/2025\nDue Date: 25/01/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 633.00 63.30 696.30\n\nSubtotal: GBP 633.00\nVAT: GBP 63.30\nGrand Total: GBP 696.30\nPayment Due: 25/01/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0022\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00017\nDate: 2025-03-21\nTransaction ID: TX-328275\nSoftware subscription 1 102.00 10.20 112.20\nSubtotal: RON 102.00\nTax: RON 10.20\nTotal: RON 112.20\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00051\nDate: 2025-12-24\nTransaction ID: TX-768854\nCloud hosting 1 488.00 24.40 512.40\nSubtotal: GBP 488.00\nTax: GBP 24.40\nTotal: GBP 512.40\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0037\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "BluePeak Consulting\nRECEIPT\nReceipt No: RCPT-00042\nDate: 2025-03-27\nTransaction ID: TX-884256\nSoftware subscription 1 315.00 63.00 378.00\nSubtotal: GBP 315.00\nTax: GBP 63.00\nTotal: GBP 378.00\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0030\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0044\nInvoice Date: 27/06/2025\nDue Date: 11/08/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 3559.00 676.21 4235.21\n\nSubtotal: USD 3559.00\nVAT: USD 676.21\nGrand Total: USD 4235.21\nPayment Due: 11/08/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0016\nInvoice Date: 26/01/2025\nDue Date: 12/03/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 4478.00 223.90 4701.90\n\nSubtotal: USD 4478.00\nVAT: USD 223.90\nGrand Total: USD 4701.90\nPayment Due: 12/03/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Northstar Office Supply\nRECEIPT\nReceipt No: RCPT-00004\nDate: 2025-12-26\nTransaction ID: TX-779514\nSoftware subscription 1 484.00 96.80 580.80\nSubtotal: GBP 484.00\nTax: GBP 96.80\nTotal: GBP 580.80\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0057\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00039\nDate: 2026-04-10\nTransaction ID: TX-691807\nSoftware subscription 1 206.00 41.20 247.20\nSubtotal: USD 206.00\nTax: USD 41.20\nTotal: USD 247.20\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0046\nInvoice Date: 28/03/2026\nDue Date: 27/04/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nEquipment maintenance 1 2047.00 409.40 2456.40\n\nSubtotal: GBP 2047.00\nVAT: GBP 409.40\nGrand Total: GBP 2456.40\nPayment Due: 27/04/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0000\nInvoice Date: 15/01/2026\nDue Date: 14/02/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nProfessional services 1 2056.00 205.60 2261.60\n\nSubtotal: USD 2056.00\nVAT: USD 205.60\nGrand Total: USD 2261.60\nPayment Due: 14/02/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0043\nQuarterly planning notes and team objectives\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00034\nDate: 2026-04-15\nTransaction ID: TX-578634\nProfessional services 1 439.00 21.95 460.95\nSubtotal: EUR 439.00\nTax: EUR 21.95\nTotal: EUR 460.95\nPayment Method: Bank Transfer\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0009\nCustomer meeting summary and follow-up actions\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00059\nDate: 2025-11-22\nTransaction ID: TX-195674\nCloud hosting 1 421.00 42.10 463.10\nSubtotal: RON 421.00\nTax: RON 42.10\nTotal: RON 463.10\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Northstar Office Supply\nRECEIPT\nReceipt No: RCPT-00021\nDate: 2026-03-03\nTransaction ID: TX-417212\nEquipment maintenance 1 283.00 56.60 339.60\nSubtotal: RON 283.00\nTax: RON 56.60\nTotal: RON 339.60\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0026\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\nRECEIPT\nReceipt No: RCPT-00007\nDate: 2025-03-20\nTransaction ID: TX-930555\nCloud hosting 1 326.00 16.30 342.30\nSubtotal: USD 326.00\nTax: USD 16.30\nTotal: USD 342.30\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "MEMO-0038\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0003\nInvoice Date: 10/10/2025\nDue Date: 09/11/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 3012.00 301.20 3313.20\n\nSubtotal: USD 3012.00\nVAT: USD 301.20\nGrand Total: USD 3313.20\nPayment Due: 09/11/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0046\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0034\nInvoice Date: 16/02/2026\nDue Date: 02/04/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nSoftware subscription 1 4293.00 858.60 5151.60\n\nSubtotal: EUR 4293.00\nVAT: EUR 858.60\nGrand Total: EUR 5151.60\nPayment Due: 02/04/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00056\nDate: 2025-08-06\nTransaction ID: TX-335729\nProfessional services 1 63.00 12.60 75.60\nSubtotal: EUR 63.00\nTax: EUR 12.60\nTotal: EUR 75.60\nPayment Method: Cash\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Orion Cloud Services\nRECEIPT\nReceipt No: RCPT-00024\nDate: 2025-08-09\nTransaction ID: TX-423232\nOffice supplies 1 70.00 3.50 73.50\nSubtotal: EUR 70.00\nTax: EUR 3.50\nTotal: EUR 73.50\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0042\nInvoice Date: 09/12/2025\nDue Date: 23/12/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nCloud hosting 1 4670.00 467.00 5137.00\n\nSubtotal: RON 4670.00\nVAT: RON 467.00\nGrand Total: RON 5137.00\nPayment Due: 23/12/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Metro Market\n100 Business Avenue\nINVOICE\nInvoice No: INV-2026-0035\nInvoice Date: 02/03/2026\nDue Date: 16/04/2026\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nCloud hosting 1 3702.00 370.20 4072.20\n\nSubtotal: RON 3702.00\nVAT: RON 370.20\nGrand Total: RON 4072.20\nPayment Due: 16/04/2026\n",
+    "label": "invoice"
+  },
+  {
+    "text": "Northstar Office Supply\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0028\nInvoice Date: 20/01/2025\nDue Date: 03/02/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nOffice supplies 1 4937.00 987.40 5924.40\n\nSubtotal: GBP 4937.00\nVAT: GBP 987.40\nGrand Total: GBP 5924.40\nPayment Due: 03/02/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "MEMO-0013\nInternal policy update for remote work\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "MEMO-0008\nWarehouse inventory memo and stock observations\nPrepared for internal distribution.",
+    "label": "unknown"
+  },
+  {
+    "text": "Acme Business Systems\n100 Business Avenue\nINVOICE\nInvoice No: INV-2025-0057\nInvoice Date: 26/03/2025\nDue Date: 25/04/2025\nBill To: Example Customer Ltd.\n\nDescription Qty Unit Price Tax Total\nCloud hosting 1 4924.00 935.56 5859.56\n\nSubtotal: USD 4924.00\nVAT: USD 935.56\nGrand Total: USD 5859.56\nPayment Due: 25/04/2025\n",
+    "label": "invoice"
+  },
+  {
+    "text": "BluePeak Consulting\nRECEIPT\nReceipt No: RCPT-00027\nDate: 2025-12-14\nTransaction ID: TX-447235\nSoftware subscription 1 436.00 87.20 523.20\nSubtotal: RON 436.00\nTax: RON 87.20\nTotal: RON 523.20\nPayment Method: Visa\nPAID\n",
+    "label": "receipt"
+  },
+  {
+    "text": "BluePeak Consulting\nRECEIPT\nReceipt No: RCPT-00028\nDate: 2025-11-07\nTransaction ID: TX-503906\nEquipment maintenance 1 266.00 13.30 279.30\nSubtotal: RON 266.00\nTax: RON 13.30\nTotal: RON 279.30\nPayment Method: Mastercard\nPAID\n",
+    "label": "receipt"
+  }
+]
