@@ -41,10 +41,10 @@ def test_trained_classifier_can_be_loaded(tmp_path: Path) -> None:
     assert prediction.source == "model"
 
 
-def test_run_demo_script_can_be_invoked_directly() -> None:
+def test_run_demo_script_can_be_invoked_directly(tmp_path: Path) -> None:
     result = subprocess.run(
-        [sys.executable, "scripts/run_demo.py"],
-        cwd=Path(__file__).resolve().parents[1],
+        [sys.executable, str(Path(__file__).resolve().parents[1] / "scripts" / "run_demo.py")],
+        cwd=tmp_path,
         capture_output=True,
         text=True,
         check=False,
