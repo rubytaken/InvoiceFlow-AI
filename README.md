@@ -117,6 +117,10 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements-dev.txt
 ```
 
+The Streamlit PDF extra is included in the runtime requirements, so uploaded PDFs can be
+previewed directly in the review screen. The component is currently pinned below version
+2.0 because its 2.x package manifest is incompatible with Streamlit's PDF integration.
+
 On macOS or Linux, activate with `source .venv/bin/activate`.
 
 ### 2. Install Tesseract
