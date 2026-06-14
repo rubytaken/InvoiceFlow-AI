@@ -59,6 +59,18 @@ if document:
     render_status(document.get("status", "needs_review"))
     render_document_metrics(document)
     render_warnings(document.get("warnings", []))
+    if st.button(
+        "Re-run extraction",
+        icon=":material/refresh:",
+        help="Run the current local OCR and optional NVIDIA AI analysis again.",
+    ):
+        try:
+            with st.spinner("Reprocessing document..."):
+                st.session_state.upload_document = client.reprocess_document(document["id"])
+            st.toast("Extraction refreshed", icon=":material/check_circle:")
+            st.rerun()
+        except APIClientError as error:
+            st.error(str(error), icon=":material/error:")
     payload = document_edit_form(document, key_prefix=f"upload_{document['id']}")
     if payload:
         try:

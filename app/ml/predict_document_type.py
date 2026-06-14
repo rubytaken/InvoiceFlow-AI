@@ -26,19 +26,36 @@ class DocumentTypePredictor:
                 self._model = None
 
     def predict(self, text: str) -> DocumentTypePrediction:
+        rule_prediction = self._rule_based_prediction(text)
         if self._model is not None:
             probabilities = self._model.predict_proba([text])[0]
             classes = self._model.classes_
             best_index = int(probabilities.argmax())
             confidence = float(probabilities[best_index])
             label = str(classes[best_index]) if confidence >= self.threshold else "unknown"
+            if rule_prediction.label != "unknown" and (
+                label == "unknown" or rule_prediction.confidence > confidence
+            ):
+                return rule_prediction
             return DocumentTypePrediction(label, confidence, "model")
-        return self._rule_based_prediction(text)
+        return rule_prediction
 
     @staticmethod
     def _rule_based_prediction(text: str) -> DocumentTypePrediction:
         lower = text.lower()
-        invoice_terms = ("invoice no", "invoice #", "invoice date", "amount due", "bill to")
+        invoice_terms = (
+            "invoice no",
+            "invoice #",
+            "invoice date",
+            "amount due",
+            "bill to",
+            "fatura no",
+            "fatura tarihi",
+            "ödenecek tutar",
+            "odenecek tutar",
+            "e-arşiv fatura",
+            "e-arsiv fatura",
+        )
         receipt_terms = ("receipt no", "transaction id", "cash", "card", "paid", "change")
         invoice_score = sum(term in lower for term in invoice_terms)
         receipt_score = sum(term in lower for term in receipt_terms)

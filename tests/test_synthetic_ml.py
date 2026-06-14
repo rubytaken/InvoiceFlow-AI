@@ -16,6 +16,7 @@ def test_synthetic_training_examples_are_deterministic() -> None:
     assert first == second
     assert {record["label"] for record in first} == {"invoice", "receipt", "unknown"}
     assert len(first) == 12
+    assert any("Fatura No" in record["text"] for record in first)
 
 
 def test_demo_generator_creates_pdf_and_image_samples(tmp_path: Path) -> None:
@@ -38,7 +39,12 @@ def test_trained_classifier_can_be_loaded(tmp_path: Path) -> None:
     assert model_path.exists()
     assert metrics["accuracy"] >= 0.8
     assert prediction.label == "invoice"
-    assert prediction.source == "model"
+    assert prediction.source in {"model", "rules"}
+
+    turkish_prediction = DocumentTypePredictor(model_path).predict(
+        "e-Arşiv Fatura Fatura No ARS202600001 Fatura Tarihi 14-06-2026 Ödenecek Tutar 125,00TL"
+    )
+    assert turkish_prediction.label == "invoice"
 
 
 def test_run_demo_script_can_be_invoked_directly(tmp_path: Path) -> None:

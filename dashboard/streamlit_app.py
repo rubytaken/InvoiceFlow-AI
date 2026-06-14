@@ -3,9 +3,12 @@ from __future__ import annotations
 import os
 
 import streamlit as st
+from dotenv import load_dotenv
 
 from dashboard.api_client import APIClient, APIClientError
 
+
+load_dotenv()
 
 st.set_page_config(
     page_title="InvoiceFlow AI",
@@ -14,7 +17,6 @@ st.set_page_config(
 )
 
 
-@st.cache_resource
 def get_api_client(base_url: str) -> APIClient:
     return APIClient(base_url)
 
@@ -53,8 +55,12 @@ with st.sidebar:
     st.markdown("### InvoiceFlow AI")
     st.caption("Document intelligence for finance teams")
     try:
-        st.session_state.api_client.health()
+        health = st.session_state.api_client.health()
         st.badge("API connected", color="green", icon=":material/cloud_done:")
+        if health.get("ai_analysis") == "enabled":
+            st.badge("NVIDIA AI fallback enabled", color="blue", icon=":material/psychology:")
+        else:
+            st.badge("Local extraction", color="gray", icon=":material/memory:")
     except APIClientError:
         st.badge("API unavailable", color="red", icon=":material/cloud_off:")
     st.caption(f"Backend: {api_url}")

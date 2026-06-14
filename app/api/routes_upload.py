@@ -28,6 +28,8 @@ async def upload_document(
             db,
             request.app.state.ocr_service,
             settings.confidence_threshold,
+            request.app.state.document_analyzer,
+            request.app.state.vision_document_analyzer,
         ).process(file.filename or path.name, path, file.content_type or "application/octet-stream")
     except Exception:
         if path.exists():

@@ -23,6 +23,48 @@ Discount: $0.00
 Grand Total: $1,440.00
 """
 
+TURKISH_EINVOICE_TEXT = """
+SAYIN
+Emre Tosman
+Bahçelievler Mah. 2773 Sok.
+Burhaniye/ Balıkesir / Türkiye
+Fatura No:
+ARS2023000195523
+Fatura Tarihi:
+12-11-2023
+HAYMEN BİLİŞİM TEKNOLOJİ LOJİSTİK VE
+TİC.LTD.ŞTİ
+Kartaltepe Mah. 1.Malazgirt Cad. No:10/2 C BLOK
+KÜÇÜKÇEKMECE/ İstanbul
+e-Arşiv Fatura
+ETTN: 659cc791-7d99-4128-ac03-fdeb8059e1d3
+Döviz Türü: TRY
+Sıra No
+Mal Hizmet
+Miktar
+Birim Fiyat
+KDV Oranı
+KDV Tutarı
+Mal Hizmet Tutarı
+1
+DIGITAL PIN
+1 Adet
+5,36TL
+%0
+0,00TL
+5,36TL
+Mal Hizmet Toplam Tutarı
+5,36TL
+Toplam İskonto
+0,00TL
+Hesaplanan KDV(%0)
+0,00TL
+KDV Dahil Toplam Tutar
+5,36TL
+Ödenecek Tutar
+5,36TL
+"""
+
 
 def test_parse_amount_handles_us_and_european_formats() -> None:
     assert parse_amount("$1,234.56") == Decimal("1234.56")
@@ -59,3 +101,70 @@ def test_extracts_a_simple_line_item() -> None:
     assert item.quantity == Decimal("1")
     assert item.unit_price == Decimal("1200.00")
     assert item.line_total == Decimal("1440.00")
+
+
+def test_extracts_turkish_einvoice_fields_and_vertical_line_item() -> None:
+    result = ExtractionService().extract(TURKISH_EINVOICE_TEXT)
+
+    assert result.document_type == "invoice"
+    assert result.vendor_name == "HAYMEN BİLİŞİM TEKNOLOJİ LOJİSTİK VE TİC.LTD.ŞTİ"
+    assert result.invoice_number == "ARS2023000195523"
+    assert result.invoice_date.isoformat() == "2023-11-12"
+    assert result.currency == "TRY"
+    assert result.subtotal == Decimal("5.36")
+    assert result.tax == Decimal("0.00")
+    assert result.discount == Decimal("0.00")
+    assert result.total == Decimal("5.36")
+    assert result.customer_name == "Emre Tosman"
+    assert result.customer_address == (
+        "Bahçelievler Mah. 2773 Sok., Burhaniye/ Balıkesir / Türkiye"
+    )
+    assert result.vendor_address == (
+        "Kartaltepe Mah. 1.Malazgirt Cad. No:10/2 C BLOK, KÜÇÜKÇEKMECE/ İstanbul"
+    )
+    assert len(result.line_items) == 1
+    assert result.line_items[0].description == "DIGITAL PIN"
+    assert result.line_items[0].quantity == Decimal("1.00")
+    assert result.line_items[0].unit_price == Decimal("5.36")
+    assert result.line_items[0].tax == Decimal("0.00")
+    assert result.line_items[0].line_total == Decimal("5.36")
+
+
+def test_extracts_amounts_from_noisy_turkish_ocr_labels() -> None:
+    result = ExtractionService().extract(
+        """
+        HAYMEN BILISIM LTD STI
+        e-Arsiv Fatura
+        Fatura No: ARS2023000195523
+        Val Hizmet Toplam Tutary 336,00TL
+        Taplam lskonto 0,00TL
+        Hesaplanan KDV(%0) 0,00TL
+        Oilenecek Tatar 336,00TL
+        """
+    )
+
+    assert result.subtotal == Decimal("336.00")
+    assert result.discount == Decimal("0.00")
+    assert result.tax == Decimal("0.00")
+    assert result.total == Decimal("336.00")
+
+
+def test_recovers_fields_from_column_misaligned_turkish_ocr() -> None:
+    result = ExtractionService().extract(
+        """
+        HAYMEN BILISIM TEKNOLOJI LOJISTIK VE TIC LTD STI
+        e-Arsiv Fatura
+        BN [Fatura Ne: o |ARS2023000195523
+        Bahcelievler Mah. 2773 Sok. atura No:
+        Burhaniye / Balikesir / Turkiye 12-11-2023
+        Mal Hizmet Toplam Tutari 536TL
+        Toplam Iskonto 0,00TL
+        Hesaplanan KDV(%0) 0,00TL
+        Odenecek Tutar 5,36TL
+        """
+    )
+
+    assert result.invoice_number == "ARS2023000195523"
+    assert result.invoice_date.isoformat() == "2023-11-12"
+    assert result.subtotal == Decimal("5.36")
+    assert result.total == Decimal("5.36")

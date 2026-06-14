@@ -32,8 +32,20 @@ class OCREngine(Protocol):
 
 
 class TesseractEngine:
-    def __init__(self, language: str = "eng", command: str | None = None) -> None:
+    def __init__(
+        self,
+        language: str = "eng",
+        command: str | None = None,
+        tessdata_dir: Path | None = None,
+        page_segmentation_mode: int = 6,
+    ) -> None:
         self.language = language
+        config_parts: list[str] = []
+        if tessdata_dir is not None:
+            normalized_dir = tessdata_dir.resolve().as_posix()
+            config_parts.extend(("--tessdata-dir", normalized_dir))
+        config_parts.extend(("--psm", str(page_segmentation_mode)))
+        self.config = " ".join(config_parts)
         if command:
             pytesseract.pytesseract.tesseract_cmd = command
 
@@ -42,6 +54,7 @@ class TesseractEngine:
             data = pytesseract.image_to_data(
                 image,
                 lang=self.language,
+                config=self.config,
                 output_type=pytesseract.Output.DICT,
             )
         except pytesseract.TesseractNotFoundError as error:
@@ -83,6 +96,8 @@ class OCRService:
 
     def process(self, file_path: Path) -> OCRResult:
         try:
+            if file_path.suffix.lower() == ".pdf":
+                return self._process_pdf(file_path)
             images = self._load_images(file_path)
             pages = [
                 self.engine.extract(self._preprocess(image), page_number=index)
@@ -95,22 +110,40 @@ class OCRService:
         full_text = "\n\n".join(page.text for page in pages).strip()
         return OCRResult(full_text=full_text, pages=pages, page_count=len(pages))
 
+    def _process_pdf(self, file_path: Path) -> OCRResult:
+        document = fitz.open(file_path)
+        try:
+            if document.page_count == 0:
+                raise DocumentProcessingError("The PDF contains no pages.")
+            pages: list[OCRPage] = []
+            for page_number, page in enumerate(document, start=1):
+                native_text = page.get_text("text").strip()
+                if self._has_meaningful_text(native_text):
+                    pages.append(OCRPage(page_number=page_number, text=native_text))
+                    continue
+                pixmap = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
+                image = Image.frombytes(
+                    "RGB",
+                    (pixmap.width, pixmap.height),
+                    pixmap.samples,
+                )
+                pages.append(
+                    self.engine.extract(
+                        self._preprocess(image),
+                        page_number=page_number,
+                    )
+                )
+        finally:
+            document.close()
+        full_text = "\n\n".join(page.text for page in pages).strip()
+        return OCRResult(full_text=full_text, pages=pages, page_count=len(pages))
+
+    @staticmethod
+    def _has_meaningful_text(text: str) -> bool:
+        return len(text) >= 30 and sum(character.isalpha() for character in text) >= 15
+
     @staticmethod
     def _load_images(file_path: Path) -> list[Image.Image]:
-        if file_path.suffix.lower() == ".pdf":
-            document = fitz.open(file_path)
-            try:
-                if document.page_count == 0:
-                    raise DocumentProcessingError("The PDF contains no pages.")
-                images = []
-                for page in document:
-                    pixmap = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
-                    images.append(
-                        Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples)
-                    )
-                return images
-            finally:
-                document.close()
         image = Image.open(file_path)
         image.load()
         return [image.convert("RGB")]

@@ -103,6 +103,19 @@ if document_id:
     render_status(document["status"])
     render_document_metrics(document)
     render_warnings(document.get("warnings", []))
+    if st.button(
+        "Re-run extraction",
+        icon=":material/refresh:",
+        help="Refresh OCR, deterministic rules, and optional NVIDIA AI analysis.",
+        key=f"reprocess_{document_id}",
+    ):
+        try:
+            with st.spinner("Reprocessing document..."):
+                client.reprocess_document(document_id)
+            st.toast("Extraction refreshed", icon=":material/check_circle:")
+            st.rerun()
+        except APIClientError as error:
+            st.error(str(error), icon=":material/error:")
     payload = document_edit_form(document, key_prefix=f"documents_{document_id}")
     if payload:
         try:

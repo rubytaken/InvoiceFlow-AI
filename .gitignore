@@ -9,6 +9,7 @@ htmlcov/
 *.sqlite3
 data/uploads/*
 !data/uploads/.gitkeep
+data/tessdata/
 exports/*
 !exports/.gitkeep
 app/ml/model_artifacts/*.joblib

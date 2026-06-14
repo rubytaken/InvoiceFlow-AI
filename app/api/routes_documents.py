@@ -1,11 +1,12 @@
 from datetime import date
 
-from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi import APIRouter, Depends, Query, Request, Response, status
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_db
 from app.db.schemas import DocumentList, DocumentRead, DocumentUpdate, RawTextResponse
 from app.services.document_service import DocumentService
+from app.services.processing_service import ProcessingService
 
 
 router = APIRouter(prefix="/api/documents", tags=["Documents"])
@@ -50,6 +51,22 @@ def update_document(
     db: Session = Depends(get_db),
 ):
     return DocumentService(db).update(document_id, update)
+
+
+@router.post("/{document_id}/reprocess", response_model=DocumentRead)
+def reprocess_document(
+    document_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    settings = request.app.state.settings
+    return ProcessingService(
+        db,
+        request.app.state.ocr_service,
+        settings.confidence_threshold,
+        request.app.state.document_analyzer,
+        request.app.state.vision_document_analyzer,
+    ).reprocess(document_id)
 
 
 @router.delete("/{document_id}", status_code=status.HTTP_204_NO_CONTENT)

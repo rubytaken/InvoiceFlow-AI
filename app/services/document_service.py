@@ -66,6 +66,29 @@ class DocumentService:
         self.session.commit()
         return self.get(document.id)
 
+    def replace_extraction(
+        self,
+        *,
+        document_id: int,
+        page_count: int,
+        raw_text: str,
+        extracted: ExtractedDocument,
+        validation: ValidationResult,
+        confidence_score: float,
+    ) -> Document:
+        document = self.get(document_id)
+        for field_name, value in extracted.model_dump(exclude={"line_items"}).items():
+            setattr(document, field_name, value)
+        document.page_count = page_count
+        document.raw_text = raw_text
+        document.confidence_score = confidence_score
+        document.warnings = validation.warnings
+        document.status = validation.status
+        document.is_duplicate = validation.is_duplicate
+        document.line_items = [LineItem(**item.model_dump()) for item in extracted.line_items]
+        self.session.commit()
+        return self.get(document.id)
+
     def get(self, document_id: int) -> Document:
         statement = (
             select(Document)

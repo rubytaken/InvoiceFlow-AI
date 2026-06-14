@@ -41,6 +41,13 @@ class APIClient:
     def update_document(self, document_id: int, payload: dict[str, Any]) -> dict[str, Any]:
         return self._request("PUT", f"/api/documents/{document_id}", json=payload)
 
+    def reprocess_document(self, document_id: int) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            f"/api/documents/{document_id}/reprocess",
+            timeout=max(self.timeout, 180.0),
+        )
+
     def delete_document(self, document_id: int) -> None:
         self._request("DELETE", f"/api/documents/{document_id}", expect_json=False)
 

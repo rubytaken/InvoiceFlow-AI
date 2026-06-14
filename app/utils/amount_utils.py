@@ -5,7 +5,8 @@ from decimal import Decimal, InvalidOperation
 
 
 AMOUNT_TOKEN_PATTERN = re.compile(
-    r"(?<![\w])(?:[$€£¥₹]\s*)?-?\d[\d., ]*(?:\s*(?:USD|EUR|GBP|RON|CAD|AUD|JPY|INR))?",
+    r"(?<![\w])(?:[$€£¥₹₺]\s*)?-?\d[\d., ]*"
+    r"(?:\s*(?:USD|EUR|GBP|RON|CAD|AUD|JPY|INR|TRY|TL))?",
     re.IGNORECASE,
 )
 

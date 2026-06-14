@@ -3,6 +3,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,7 +17,14 @@ class Settings(BaseSettings):
     confidence_threshold: float = 0.75
     tesseract_cmd: str | None = None
     ocr_language: str = "eng"
+    tessdata_dir: Path | None = None
+    ocr_page_segmentation_mode: int = 6
     api_url: str = "http://localhost:8000"
+    nvidia_api_key: SecretStr | None = None
+    nvidia_model: str = "mistralai/mistral-medium-3.5-128b"
+    nvidia_vision_model: str = "minimaxai/minimax-m3"
+    nvidia_api_url: str = "https://integrate.api.nvidia.com/v1/chat/completions"
+    nvidia_timeout_seconds: float = 45.0
 
     model_config = SettingsConfigDict(
         env_file=".env",

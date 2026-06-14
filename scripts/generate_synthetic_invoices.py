@@ -16,7 +16,18 @@ VENDORS = [
     "Metro Market",
     "Orion Cloud Services",
 ]
+TURKISH_VENDORS = [
+    "Haymen Bilişim Teknoloji Lojistik ve Tic. Ltd. Şti.",
+    "Kuzey Ofis Malzemeleri San. ve Tic. A.Ş.",
+    "Mavi Bulut Yazılım Hizmetleri Ltd. Şti.",
+]
 CURRENCIES = ["USD", "EUR", "GBP", "RON"]
+TURKISH_ITEMS = [
+    "Yazılım aboneliği",
+    "Danışmanlık hizmeti",
+    "Ofis malzemeleri",
+    "Bulut barındırma",
+]
 ITEMS = [
     "Software subscription",
     "Professional services",
@@ -31,8 +42,10 @@ def generate_training_examples(seed: int = 42, count_per_class: int = 100) -> li
     rng = random.Random(seed)
     records: list[dict[str, str]] = []
     for index in range(count_per_class):
-        records.append({"text": _invoice_text(rng, index), "label": "invoice"})
-        records.append({"text": _receipt_text(rng, index), "label": "receipt"})
+        invoice_text = _turkish_invoice_text(rng, index) if index % 2 else _invoice_text(rng, index)
+        receipt_text = _turkish_receipt_text(rng, index) if index % 2 else _receipt_text(rng, index)
+        records.append({"text": invoice_text, "label": "invoice"})
+        records.append({"text": receipt_text, "label": "receipt"})
         records.append({"text": _unknown_text(rng, index), "label": "unknown"})
     rng.shuffle(records)
     return records
@@ -109,6 +122,49 @@ def _receipt_text(rng: random.Random, index: int) -> str:
         f"Total: {currency} {total:.2f}\n"
         f"Payment Method: {rng.choice(PAYMENT_METHODS)}\n"
         f"PAID\n"
+    )
+
+
+def _turkish_invoice_text(rng: random.Random, index: int) -> str:
+    vendor = rng.choice(TURKISH_VENDORS)
+    issued = date(2025, 1, 1) + timedelta(days=rng.randint(0, 500))
+    due = issued + timedelta(days=rng.choice([14, 30, 45]))
+    subtotal = rng.randint(50, 5000)
+    tax_rate = rng.choice([0, 0.1, 0.2])
+    tax = round(subtotal * tax_rate, 2)
+    total = subtotal + tax
+    item = rng.choice(TURKISH_ITEMS)
+    return (
+        f"{vendor}\n"
+        "e-Arşiv Fatura\n"
+        f"Fatura No: ARS{issued.year}{index:09d}\n"
+        f"Fatura Tarihi: {issued:%d-%m-%Y}\n"
+        f"Son Ödeme Tarihi: {due:%d-%m-%Y}\n"
+        "Sayın: Örnek Müşteri Ltd. Şti.\n\n"
+        "Mal Hizmet Miktar Birim Fiyat KDV Tutar\n"
+        f"{item} 1 {subtotal:.2f} {tax:.2f} {total:.2f}\n\n"
+        f"Mal Hizmet Toplam Tutarı: {subtotal:.2f} TL\n"
+        f"Hesaplanan KDV: {tax:.2f} TL\n"
+        f"Ödenecek Tutar: {total:.2f} TL\n"
+    )
+
+
+def _turkish_receipt_text(rng: random.Random, index: int) -> str:
+    vendor = rng.choice(TURKISH_VENDORS)
+    transaction_date = date(2025, 1, 1) + timedelta(days=rng.randint(0, 500))
+    subtotal = rng.randint(5, 500)
+    tax = round(subtotal * rng.choice([0, 0.1, 0.2]), 2)
+    total = subtotal + tax
+    return (
+        f"{vendor}\n"
+        "SATIŞ FİŞİ\n"
+        f"Fiş No: FIS-{index:05d}\n"
+        f"Tarih: {transaction_date:%d-%m-%Y}\n"
+        f"{rng.choice(TURKISH_ITEMS)} 1 {subtotal:.2f} {tax:.2f} {total:.2f}\n"
+        f"Ara Toplam: {subtotal:.2f} TL\n"
+        f"KDV: {tax:.2f} TL\n"
+        f"Genel Toplam: {total:.2f} TL\n"
+        f"Ödeme Yöntemi: {rng.choice(PAYMENT_METHODS)}\n"
     )
 
 

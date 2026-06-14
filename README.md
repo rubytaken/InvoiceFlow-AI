@@ -4,9 +4,9 @@
 
 InvoiceFlow AI is a local-first document intelligence platform that turns PDF and image
 invoices into validated, reviewable financial records. It combines OCR, deterministic
-extraction, confidence scoring, validation rules, a baseline machine-learning classifier,
-human correction history, analytics, and business-friendly exports in one portfolio-ready
-application.
+extraction, optional NVIDIA NIM analysis, confidence scoring, validation rules, a baseline
+machine-learning classifier, human correction history, analytics, and business-friendly
+exports in one portfolio-ready application.
 
 ## Business problem
 
@@ -17,18 +17,21 @@ audit, and especially expensive when documents are inconsistent or low quality.
 InvoiceFlow AI creates a practical human-in-the-loop workflow:
 
 1. Upload a PDF, PNG, JPG, or JPEG document.
-2. Preprocess pages and extract text with Tesseract OCR.
+2. Prefer embedded PDF text and use preprocessed Tesseract OCR for scanned pages.
 3. Classify the document as an invoice, receipt, or unknown.
-4. Extract structured fields and line items.
-5. Validate financial and date relationships.
-6. Review confidence scores and warnings.
-7. Correct uncertain values with a complete correction log.
-8. Analyze or export the resulting records.
+4. Extract structured fields and line items with deterministic rules.
+5. Optionally enrich structured fields with NVIDIA NIM.
+6. Validate financial and date relationships.
+7. Review confidence scores and warnings.
+8. Correct uncertain values with a complete correction log.
+9. Analyze or export the resulting records.
 
 ## Product capabilities
 
-- Modular PDF/image OCR with OpenCV preprocessing and PyMuPDF rendering
+- Embedded PDF text extraction with OCR fallback for scanned pages
+- Modular image OCR with OpenCV preprocessing and Tesseract
 - Hybrid regex, keyword, normalization, and table heuristics
+- Optional NVIDIA NIM field analysis with automatic local fallback
 - TF-IDF plus logistic-regression document classifier with rule-based fallback
 - Field-level evidence scores and weighted document confidence
 - Arithmetic, date, required-field, duplicate, and OCR-quality validation
@@ -48,8 +51,8 @@ flowchart LR
     U["Finance user"] --> UI["Streamlit dashboard"]
     UI --> API["FastAPI REST API"]
     API --> FS["Local upload service"]
-    FS --> OCR["PyMuPDF + OpenCV + Tesseract"]
-    OCR --> EX["Hybrid field extraction"]
+    FS --> OCR["PDF text + OpenCV + Tesseract"]
+    OCR --> EX["Rules + optional NVIDIA NIM"]
     EX --> ML["TF-IDF document classifier"]
     EX --> VA["Validation + confidence"]
     VA --> DB[("SQLite / PostgreSQL")]
@@ -128,11 +131,30 @@ On macOS or Linux, activate with `source .venv/bin/activate`.
 Tesseract is an operating-system dependency, not a Python package.
 
 - Windows: install the UB Mannheim Tesseract distribution, then set
-  `INVOICEFLOW_TESSERACT_CMD` in `.env` if it is not on `PATH`.
-- Ubuntu/Debian: `sudo apt-get install tesseract-ocr tesseract-ocr-eng`
+  `INVOICEFLOW_TESSERACT_CMD` in `.env` if it is not on `PATH`. Install the
+  project-local English and Turkish language files with:
+
+  ```powershell
+  python scripts/install_tesseract_languages.py
+  ```
+
+- Ubuntu/Debian:
+  `sudo apt-get install tesseract-ocr tesseract-ocr-eng tesseract-ocr-tur`
 - macOS: `brew install tesseract`
 
 Copy `.env.example` to `.env` and adjust paths when necessary.
+The default `tur+eng` OCR configuration uses Tesseract page segmentation mode `6`, which
+preserves invoice labels and totals more reliably on compact Turkish e-invoices.
+
+Optional NVIDIA analysis uses `mistralai/mistral-medium-3.5-128b` through NVIDIA NIM:
+
+```env
+INVOICEFLOW_NVIDIA_API_KEY=your_rotated_key
+```
+
+Keep the key only in the ignored `.env` file. NVIDIA analysis runs when local extraction is
+below the review threshold. If no key is configured or NVIDIA is unavailable, uploads
+continue through the fully local extraction pipeline.
 
 For PostgreSQL, install `requirements-postgres.txt` and set a URL such as
 `postgresql+psycopg://user:password@localhost/invoiceflow`.
@@ -204,6 +226,7 @@ the SQLite database, uploads, and generated exports.
 | `GET` | `/api/documents` | Search and filter documents |
 | `GET` | `/api/documents/{id}` | Retrieve one complete record |
 | `PUT` | `/api/documents/{id}` | Save human corrections |
+| `POST` | `/api/documents/{id}/reprocess` | Re-run OCR and optional AI analysis |
 | `DELETE` | `/api/documents/{id}` | Delete a record |
 | `GET` | `/api/documents/{id}/raw-text` | Retrieve OCR text |
 | `GET` | `/api/analytics/summary` | Retrieve dashboard metrics |
@@ -274,9 +297,10 @@ python -m app.ml.train_document_classifier `
   --output app/ml/model_artifacts/document_classifier.joblib
 ```
 
-Synthetic records deliberately vary vendors, identifiers, currencies, date layouts, taxes,
-payment methods, and totals. They make the demo reproducible, but a production model should be
-evaluated on real, permissioned documents.
+Synthetic records deliberately include English and Turkish invoices and receipts with varied
+vendors, identifiers, currencies, date layouts, taxes, payment methods, and totals. They make
+the demo reproducible, but a production model should be evaluated on real, permissioned
+documents.
 
 ## Optional Kaggle data
 

@@ -6,6 +6,8 @@ services:
       INVOICEFLOW_DATABASE_URL: sqlite:////app/data/invoiceflow.db
       INVOICEFLOW_UPLOAD_DIR: /app/data/uploads
       INVOICEFLOW_EXPORT_DIR: /app/exports
+      INVOICEFLOW_OCR_LANGUAGE: tur+eng
+      INVOICEFLOW_OCR_PAGE_SEGMENTATION_MODE: 6
     volumes:
       - invoiceflow-data:/app/data
       - invoiceflow-exports:/app/exports
@@ -44,4 +46,3 @@ services:
 volumes:
   invoiceflow-data:
   invoiceflow-exports:
-
