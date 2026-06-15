@@ -6,51 +6,58 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
+from dashboard.i18n import (
+    document_type_label,
+    status_label,
+    t,
+    translate_message,
+)
+
 
 STATUS_STYLES = {
-    "processed": ("Processed", "green", ":material/check_circle:"),
-    "needs_review": ("Review required", "orange", ":material/rate_review:"),
-    "failed": ("Failed", "red", ":material/error:"),
+    "processed": ("green", ":material/check_circle:"),
+    "needs_review": ("orange", ":material/rate_review:"),
+    "failed": ("red", ":material/error:"),
 }
 
 
 def render_status(status: str) -> None:
-    label, color, icon = STATUS_STYLES.get(
+    color, icon = STATUS_STYLES.get(
         status,
-        (status.replace("_", " ").title(), "gray", ":material/info:"),
+        ("gray", ":material/info:"),
     )
-    st.badge(label, color=color, icon=icon)
+    st.badge(status_label(status), color=color, icon=icon)
 
 
 def confidence_label(score: float) -> str:
     if score >= 0.85:
-        return "High confidence"
+        return t("confidence.high")
     if score >= 0.65:
-        return "Medium confidence"
-    return "Low confidence"
+        return t("confidence.medium")
+    return t("confidence.low")
 
 
 def render_document_metrics(document: dict[str, Any]) -> None:
     score = float(document.get("confidence_score") or 0)
     with st.container(horizontal=True):
         st.metric(
-            "Processing confidence",
+            t("components.processing_confidence"),
             f"{score:.0%}",
             confidence_label(score),
             border=True,
         )
         st.metric(
-            "Document type",
-            str(document.get("document_type", "unknown")).title(),
+            t("components.document_type"),
+            document_type_label(str(document.get("document_type", "unknown"))),
             border=True,
         )
         st.metric(
-            "Total amount",
+            t("components.total_amount"),
             format_money(document.get("total"), document.get("currency", "UNKNOWN")),
             border=True,
         )
         st.metric(
-            "Line items",
+            t("components.line_items"),
             len(document.get("line_items", [])),
             border=True,
         )
@@ -58,15 +65,15 @@ def render_document_metrics(document: dict[str, Any]) -> None:
 
 def render_warnings(warnings: list[str]) -> None:
     if not warnings:
-        st.success("Financial validation passed.", icon=":material/check_circle:")
+        st.success(t("components.validation_passed"), icon=":material/check_circle:")
         return
     with st.expander(
-        f"Financial validation: {len(warnings)} item(s) require attention",
+        t("components.validation_attention", count=len(warnings)),
         expanded=True,
         icon=":material/warning:",
     ):
         for warning in warnings:
-            st.markdown(f"- {warning}")
+            st.markdown(f"- {translate_message(warning)}")
 
 
 def document_edit_form(document: dict[str, Any], key_prefix: str) -> dict[str, Any] | None:
@@ -74,74 +81,76 @@ def document_edit_form(document: dict[str, Any], key_prefix: str) -> dict[str, A
         left, right = st.columns(2)
         with left:
             vendor_name = st.text_input(
-                "Vendor or merchant", value=document.get("vendor_name") or ""
+                t("components.vendor"), value=document.get("vendor_name") or ""
             )
             invoice_number = st.text_input(
-                "Invoice number",
+                t("components.invoice_number"),
                 value=document.get("invoice_number") or "",
             )
             receipt_number = st.text_input(
-                "Receipt number",
+                t("components.receipt_number"),
                 value=document.get("receipt_number") or "",
             )
             invoice_date = st.date_input(
-                "Invoice date",
+                t("components.invoice_date"),
                 value=_date_value(document.get("invoice_date")),
             )
             due_date = st.date_input(
-                "Due date",
+                t("components.due_date"),
                 value=_date_value(document.get("due_date")),
             )
-            currency = st.text_input("Currency", value=document.get("currency") or "UNKNOWN")
+            currency = st.text_input(
+                t("components.currency"), value=document.get("currency") or "UNKNOWN"
+            )
         with right:
             subtotal = st.number_input(
-                "Subtotal",
+                t("components.subtotal"),
                 value=float(document.get("subtotal") or 0),
                 min_value=0.0,
                 format="%.2f",
             )
             tax = st.number_input(
-                "Tax / VAT",
+                t("components.tax_vat"),
                 value=float(document.get("tax") or 0),
                 min_value=0.0,
                 format="%.2f",
             )
             discount = st.number_input(
-                "Discount",
+                t("components.discount"),
                 value=float(document.get("discount") or 0),
                 min_value=0.0,
                 format="%.2f",
             )
             total = st.number_input(
-                "Total amount",
+                t("components.total_amount_input"),
                 value=float(document.get("total") or 0),
                 min_value=0.0,
                 format="%.2f",
             )
             payment_method = st.text_input(
-                "Payment method",
+                t("components.payment_method"),
                 value=document.get("payment_method") or "",
             )
             customer_name = st.text_input(
-                "Customer name",
+                t("components.customer_name"),
                 value=document.get("customer_name") or "",
             )
 
         address_left, address_right = st.columns(2)
         with address_left:
             vendor_address = st.text_area(
-                "Vendor address",
+                t("components.vendor_address"),
                 value=document.get("vendor_address") or "",
                 height=90,
             )
         with address_right:
             customer_address = st.text_area(
-                "Customer address",
+                t("components.customer_address"),
                 value=document.get("customer_address") or "",
                 height=90,
             )
 
-        st.markdown("**Line items**")
+        st.markdown(f"**{t('components.line_items')}**")
         frame = pd.DataFrame(
             document.get("line_items", []),
             columns=["description", "quantity", "unit_price", "tax", "line_total"],
@@ -154,21 +163,31 @@ def document_edit_form(document: dict[str, Any], key_prefix: str) -> dict[str, A
             num_rows="dynamic",
             hide_index=True,
             column_config={
-                "description": st.column_config.TextColumn("Description", required=True),
-                "quantity": st.column_config.NumberColumn("Quantity", min_value=0.0),
-                "unit_price": st.column_config.NumberColumn("Unit price", format="%.2f"),
-                "tax": st.column_config.NumberColumn("Tax", format="%.2f"),
-                "line_total": st.column_config.NumberColumn("Line total", format="%.2f"),
+                "description": st.column_config.TextColumn(
+                    t("components.description"), required=True
+                ),
+                "quantity": st.column_config.NumberColumn(
+                    t("components.quantity"), min_value=0.0
+                ),
+                "unit_price": st.column_config.NumberColumn(
+                    t("components.unit_price"), format="%.2f"
+                ),
+                "tax": st.column_config.NumberColumn(
+                    t("components.tax"), format="%.2f"
+                ),
+                "line_total": st.column_config.NumberColumn(
+                    t("components.line_total"), format="%.2f"
+                ),
             },
         )
         status = st.segmented_control(
-            "Workflow status",
+            t("components.workflow_status"),
             ["processed", "needs_review", "failed"],
             default=document.get("status", "needs_review"),
-            format_func=lambda value: value.replace("_", " ").title(),
+            format_func=status_label,
         )
         submitted = st.form_submit_button(
-            "Save corrected result",
+            t("components.save"),
             type="primary",
             icon=":material/save:",
         )
@@ -197,7 +216,7 @@ def document_edit_form(document: dict[str, Any], key_prefix: str) -> dict[str, A
 
 def format_money(value: Any, currency: str) -> str:
     if value is None:
-        return "Not detected"
+        return t("components.not_detected")
     return f"{currency} {float(value):,.2f}"
 
 

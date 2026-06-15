@@ -6,6 +6,9 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from dashboard.api_client import APIClient, APIClientError
+from dashboard.i18n import t, translate_message
+from dashboard.runtime import resolve_api_url
+from dashboard.theme import apply_global_styles
 
 
 load_dotenv()
@@ -21,49 +24,90 @@ def get_api_client(base_url: str) -> APIClient:
     return APIClient(base_url)
 
 
-api_url = os.getenv("INVOICEFLOW_API_URL", "http://localhost:8000")
+@st.cache_resource(show_spinner=False)
+def get_api_url(configured_url: str | None) -> str:
+    return resolve_api_url(configured_url)
+
+
+api_url = get_api_url(os.getenv("INVOICEFLOW_API_URL"))
 st.session_state.api_client = get_api_client(api_url)
 st.session_state.setdefault("upload_document", None)
 st.session_state.setdefault("selected_document_id", None)
+st.session_state.setdefault("lang", "en")
 
-pages = [
-    st.Page(
-        "app_pages/upload.py",
-        title="Upload document",
-        icon=":material/upload_file:",
-        default=True,
-    ),
-    st.Page(
-        "app_pages/documents.py",
-        title="Documents",
-        icon=":material/table_view:",
-    ),
-    st.Page(
-        "app_pages/analytics.py",
-        title="Analytics",
-        icon=":material/monitoring:",
-    ),
-    st.Page(
-        "app_pages/export.py",
-        title="Export center",
-        icon=":material/download:",
-    ),
-]
+apply_global_styles()
+
+pages = {
+    t("nav.group_overview"): [
+        st.Page(
+            "app_pages/overview.py",
+            title=t("nav.overview"),
+            icon=":material/dashboard:",
+            url_path="overview",
+            default=True,
+        ),
+    ],
+    t("nav.group_workspace"): [
+        st.Page(
+            "app_pages/upload.py",
+            title=t("nav.upload"),
+            icon=":material/upload_file:",
+            url_path="upload",
+        ),
+        st.Page(
+            "app_pages/documents.py",
+            title=t("nav.documents"),
+            icon=":material/table_view:",
+            url_path="documents",
+        ),
+    ],
+    t("nav.group_insights"): [
+        st.Page(
+            "app_pages/analytics.py",
+            title=t("nav.analytics"),
+            icon=":material/monitoring:",
+            url_path="analytics",
+        ),
+        st.Page(
+            "app_pages/anomalies.py",
+            title=t("nav.anomalies"),
+            icon=":material/release_alert:",
+            url_path="anomalies",
+        ),
+        st.Page(
+            "app_pages/export.py",
+            title=t("nav.export"),
+            icon=":material/download:",
+            url_path="export",
+        ),
+    ],
+}
 
 page = st.navigation(pages, position="sidebar")
+
 with st.sidebar:
-    st.markdown("### InvoiceFlow AI")
-    st.caption("Document intelligence for finance teams")
+    st.markdown("### :material/document_scanner: InvoiceFlow AI")
+    st.caption(t("sidebar.tagline"))
+    st.segmented_control(
+        t("language.label"),
+        ["en", "tr"],
+        key="lang",
+        format_func=str.upper,
+        label_visibility="collapsed",
+        width="stretch",
+    )
+    st.divider()
     try:
         health = st.session_state.api_client.health()
-        st.badge("API connected", color="green", icon=":material/cloud_done:")
+        st.badge(t("sidebar.api_connected"), color="green", icon=":material/cloud_done:")
         if health.get("ai_analysis") == "enabled":
-            st.badge("NVIDIA AI fallback enabled", color="blue", icon=":material/psychology:")
+            st.badge(t("sidebar.ai_enabled"), color="blue", icon=":material/psychology:")
         else:
-            st.badge("Local extraction", color="gray", icon=":material/memory:")
-    except APIClientError:
-        st.badge("API unavailable", color="red", icon=":material/cloud_off:")
-    st.caption(f"Backend: {api_url}")
+            st.badge(t("sidebar.local_extraction"), color="gray", icon=":material/memory:")
+    except APIClientError as error:
+        st.badge(t("sidebar.api_unavailable"), color="red", icon=":material/cloud_off:")
+        st.caption(translate_message(str(error)) or t("sidebar.api_hint"))
+    st.divider()
+    st.caption(t("sidebar.backend", url=api_url))
 
-st.title(f"{page.icon} {page.title}")
 page.run()

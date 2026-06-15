@@ -125,27 +125,30 @@ class ExtractionService:
             r"\b(?:ltd|limited|a\.?\s*ş|şti|şirketi|tic\.?|sanayi)\b",
             re.IGNORECASE,
         )
+        # Lines that identify the customer, a label, or a document heading must never
+        # be treated as the vendor, even when they contain a company suffix such as
+        # "Ltd." (a common false positive for the recipient on "Bill To" lines).
+        non_vendor_marker = re.compile(
+            r"\b(?:bill\s*to|ship\s*to|sold\s*to|customer|sayın|sayin|"
+            r"invoice|receipt|fatura|due\s*date|invoice\s*date|invoice\s*no|"
+            r"subtotal|total|vat|tax|kdv)\b",
+            re.IGNORECASE,
+        )
         for index, line in enumerate(lines):
+            if non_vendor_marker.search(line):
+                continue
             combined = line
-            if index + 1 < len(lines) and company_marker.search(lines[index + 1]):
+            if (
+                index + 1 < len(lines)
+                and company_marker.search(lines[index + 1])
+                and not non_vendor_marker.search(lines[index + 1])
+            ):
                 combined = f"{line} {lines[index + 1]}"
             if company_marker.search(combined) and any(char.isalpha() for char in line):
                 return combined[:255]
 
         for line in lines[:6]:
-            lower = line.lower()
-            if any(
-                word in lower
-                for word in (
-                    "invoice",
-                    "receipt",
-                    "tax invoice",
-                    "bill to",
-                    "fatura",
-                    "sayın",
-                    "sayin",
-                )
-            ):
+            if non_vendor_marker.search(line):
                 continue
             if re.search(r"\d{2,}", line) and len(line.split()) <= 4:
                 continue

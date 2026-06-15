@@ -92,6 +92,26 @@ def test_extracts_core_invoice_fields() -> None:
     assert result.customer_address == "42 Customer Road"
 
 
+def test_vendor_name_ignores_customer_with_company_suffix() -> None:
+    text = """
+    Acme Business Systems
+    100 Business Avenue
+    INVOICE
+    Invoice No: INV-2026-0001
+    Invoice Date: 15/01/2026
+    Due Date: 14/02/2026
+    Bill To: Example Customer Ltd.
+    Subtotal: USD 2056.00
+    VAT: USD 205.60
+    Grand Total: USD 2261.60
+    """
+
+    result = ExtractionService().extract(text)
+
+    assert result.vendor_name == "Acme Business Systems"
+    assert result.customer_name == "Example Customer Ltd."
+
+
 def test_extracts_a_simple_line_item() -> None:
     result = ExtractionService().extract(INVOICE_TEXT)
 

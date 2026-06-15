@@ -1,0 +1,34 @@
+name: Bug report / Hata bildirimi
+description: Report reproducible incorrect behavior / Tekrarlanabilir bir hatayi bildirin
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach real invoices, credentials, or personal data.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / Aciklama
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps / Tekrarlama adimlari
+      placeholder: "1. Open...\n2. Upload...\n3. See..."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / Ortam
+      placeholder: "Windows 11, Python 3.11, local or Streamlit Cloud"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / Ilgili loglar
+      render: shell

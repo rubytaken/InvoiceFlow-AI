@@ -5,6 +5,9 @@ from typing import Any
 import requests
 
 
+MAX_DOCUMENT_LIST_LIMIT = 200
+
+
 class APIClientError(RuntimeError):
     pass
 
@@ -31,8 +34,24 @@ class APIClient:
             timeout=max(self.timeout, 180.0),
         )
 
+    def upload_batch(
+        self, files: list[tuple[str, str, bytes]]
+    ) -> dict[str, Any]:
+        payload = [
+            ("files", (filename, content, content_type))
+            for filename, content_type, content in files
+        ]
+        return self._request(
+            "POST",
+            "/api/upload/batch",
+            files=payload,
+            timeout=max(self.timeout, 600.0),
+        )
+
     def list_documents(self, filters: dict[str, Any] | None = None) -> dict[str, Any]:
         params = {key: value for key, value in (filters or {}).items() if value not in ("", None)}
+        if "limit" in params:
+            params["limit"] = min(params["limit"], MAX_DOCUMENT_LIST_LIMIT)
         return self._request("GET", "/api/documents", params=params)
 
     def get_document(self, document_id: int) -> dict[str, Any]:
@@ -53,6 +72,12 @@ class APIClient:
 
     def analytics(self) -> dict[str, Any]:
         return self._request("GET", "/api/analytics/summary")
+
+    def vendor_analytics(self) -> dict[str, Any]:
+        return self._request("GET", "/api/analytics/vendors")
+
+    def anomalies(self) -> dict[str, Any]:
+        return self._request("GET", "/api/analytics/anomalies")
 
     def export(self, file_format: str, document_ids: list[int] | None = None) -> bytes:
         params = [("document_id", document_id) for document_id in (document_ids or [])]

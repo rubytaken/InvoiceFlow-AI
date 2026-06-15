@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability / Guvenlik acigi
+    url: https://github.com/rubytaken/InvoiceFlow-AI/security/advisories/new
+    about: Report vulnerabilities privately / Guvenlik aciklarini ozel olarak bildirin

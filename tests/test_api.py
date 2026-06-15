@@ -190,3 +190,64 @@ def test_reprocess_updates_existing_document_from_source_file(tmp_path: Path) ->
 
     assert response.status_code == 200
     assert response.json()["invoice_number"] == "INV-REPROCESSED-2"
+
+
+def test_batch_upload_processes_multiple_files_and_isolates_failures(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    image_path = tmp_path / "invoice.png"
+    Image.new("RGB", (300, 100), "white").save(image_path)
+
+    with image_path.open("rb") as good:
+        response = client.post(
+            "/api/upload/batch",
+            files=[
+                ("files", ("invoice.png", good, "image/png")),
+                ("files", ("bad.txt", b"not an invoice", "text/plain")),
+            ],
+        )
+
+    assert response.status_code == 201
+    body = response.json()
+    assert body["total"] == 2
+    assert body["succeeded"] == 1
+    assert body["failed"] == 1
+
+    by_name = {item["filename"]: item for item in body["items"]}
+    assert by_name["invoice.png"]["success"] is True
+    assert by_name["invoice.png"]["document"]["invoice_number"] == "INV-API-1"
+    assert by_name["bad.txt"]["success"] is False
+    assert by_name["bad.txt"]["error"]
+
+
+def test_vendor_analytics_aggregates_by_vendor(tmp_path: Path) -> None:
+    client = make_client(tmp_path)
+    image_path = tmp_path / "invoice.png"
+    Image.new("RGB", (300, 100), "white").save(image_path)
+    for _ in range(2):
+        with image_path.open("rb") as image:
+            client.post("/api/upload", files={"file": ("invoice.png", image, "image/png")})
+
+    response = client.get("/api/analytics/vendors")
+    assert response.status_code == 200
+    vendors = response.json()["vendors"]
+    assert len(vendors) == 1
+    assert vendors[0]["document_count"] == 2
+    assert float(vendors[0]["total_amount"]) == 240.0
+    assert float(vendors[0]["average_amount"]) == 120.0
+
+
+def test_anomaly_report_flags_low_confidence_and_duplicates(tmp_path: Path) -> None:
+    client = make_client(tmp_path, confidence_threshold=0.99)
+    image_path = tmp_path / "invoice.png"
+    Image.new("RGB", (300, 100), "white").save(image_path)
+    for _ in range(2):
+        with image_path.open("rb") as image:
+            client.post("/api/upload", files={"file": ("invoice.png", image, "image/png")})
+
+    response = client.get("/api/analytics/anomalies")
+    assert response.status_code == 200
+    report = response.json()
+    kinds = {anomaly["kind"] for anomaly in report["anomalies"]}
+    assert "low_confidence" in kinds
+    assert "duplicate" in kinds
+    assert report["total"] == report["high_count"] + report["medium_count"] + report["low_count"]

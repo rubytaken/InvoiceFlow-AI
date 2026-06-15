@@ -143,3 +143,62 @@ class AnalyticsSummary(BaseModel):
     status_breakdown: list[AnalyticsPoint]
     confidence_distribution: list[AnalyticsPoint]
     tax_over_time: list[AnalyticsPoint]
+
+
+class VendorStat(BaseModel):
+    vendor_name: str
+    document_count: int
+    total_amount: Decimal
+    average_amount: Decimal
+    total_tax: Decimal
+    average_confidence: float
+    last_invoice_date: date | None = None
+    currencies: list[str] = Field(default_factory=list)
+
+
+class VendorAnalytics(BaseModel):
+    vendors: list[VendorStat]
+
+
+AnomalySeverity = Literal["high", "medium", "low"]
+AnomalyKind = Literal[
+    "duplicate",
+    "amount_outlier",
+    "arithmetic_mismatch",
+    "missing_total",
+    "missing_invoice_number",
+    "low_confidence",
+    "date_inconsistency",
+    "failed_extraction",
+]
+
+
+class Anomaly(BaseModel):
+    document_id: int
+    vendor_name: str | None = None
+    invoice_number: str | None = None
+    kind: AnomalyKind
+    severity: AnomalySeverity
+    message: str
+
+
+class AnomalyReport(BaseModel):
+    anomalies: list[Anomaly]
+    total: int
+    high_count: int
+    medium_count: int
+    low_count: int
+
+
+class BatchUploadItem(BaseModel):
+    filename: str
+    success: bool
+    document: DocumentRead | None = None
+    error: str | None = None
+
+
+class BatchUploadResult(BaseModel):
+    total: int
+    succeeded: int
+    failed: int
+    items: list[BatchUploadItem]
