@@ -1,11 +1,39 @@
 from __future__ import annotations
 
 import ast
+import sys
 from pathlib import Path
 
 
-APP_PATH = Path(__file__).parents[1] / "dashboard" / "streamlit_app.py"
-THEME_PATH = Path(__file__).parents[1] / "dashboard" / "theme.py"
+ROOT = Path(__file__).parents[1]
+APP_PATH = ROOT / "dashboard" / "streamlit_app.py"
+THEME_PATH = ROOT / "dashboard" / "theme.py"
+
+
+def test_streamlit_entrypoint_adds_repository_root_to_python_path() -> None:
+    tree = ast.parse(APP_PATH.read_text(encoding="utf-8"))
+    first_dashboard_import = next(
+        index
+        for index, node in enumerate(tree.body)
+        if isinstance(node, ast.ImportFrom) and node.module.startswith("dashboard")
+    )
+    bootstrap = ast.Module(body=tree.body[:first_dashboard_import], type_ignores=[])
+    original_path = sys.path.copy()
+
+    try:
+        sys.path = [
+            entry
+            for entry in sys.path
+            if Path(entry or ".").resolve() != ROOT.resolve()
+        ]
+        exec(
+            compile(bootstrap, APP_PATH, "exec"),
+            {"__file__": str(APP_PATH)},
+        )
+
+        assert str(ROOT) in sys.path
+    finally:
+        sys.path = original_path
 
 
 def test_language_switcher_lives_in_sidebar_and_not_main_content() -> None:

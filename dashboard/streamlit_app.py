@@ -1,14 +1,20 @@
 from __future__ import annotations
 
 import os
+import sys
+from pathlib import Path
 
 import streamlit as st
 from dotenv import load_dotenv
 
-from dashboard.api_client import APIClient, APIClientError
-from dashboard.i18n import t, translate_message
-from dashboard.runtime import resolve_api_url
-from dashboard.theme import apply_global_styles
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from dashboard.api_client import APIClient, APIClientError  # noqa: E402
+from dashboard.i18n import t, translate_message  # noqa: E402
+from dashboard.runtime import resolve_api_url  # noqa: E402
+from dashboard.theme import apply_global_styles  # noqa: E402
 
 
 load_dotenv()
